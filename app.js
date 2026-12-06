@@ -94,14 +94,14 @@ const inscrit = () => !!(ME && ME.id && S.joueurs[ME.id]);
 const BADGES = [
   {id: "premier", nom: "Premier pas", d: "Terminer un premier QCM", f: r => Object.keys(r).length >= 1},
   {id: "parfait", nom: "Sans faute", d: "Obtenir 10/10 à un QCM", f: r => Object.values(r).some(x => x.meilleur === 10)},
-  {id: "assidu", nom: "Assidu·e", d: "Tous les QCM publiés terminés", f: r => cours().length > 0 && cours().every(c => r[c.id])},
-  {id: "perseverant", nom: "Persévérant·e", d: "Améliorer son score en refaisant un QCM", f: r => Object.values(r).some(x => x.meilleur > x.premier.s)},
-  {id: "curieux", nom: "Curieux·se", d: "Ouvrir une ressource « Pour aller plus loin »", f: (r, id) => id === (ME && ME.id) && !!(ME && ME.curieux)},
-  {id: "debat", nom: "Débatteur·rice", d: "Publier 3 messages dans les échanges", f: (r, id) => S.messages.filter(m => m.j === id && m.lieu !== "idees").length >= 3},
+  {id: "assidu", nom: "Assidu", d: "Tous les QCM publiés terminés", f: r => cours().length > 0 && cours().every(c => r[c.id])},
+  {id: "perseverant", nom: "Persévérant", d: "Améliorer son score en refaisant un QCM", f: r => Object.values(r).some(x => x.meilleur > x.premier.s)},
+  {id: "curieux", nom: "Curieux", d: "Ouvrir une ressource « Pour aller plus loin »", f: (r, id) => id === (ME && ME.id) && !!(ME && ME.curieux)},
+  {id: "debat", nom: "Débatteur", d: "Publier 3 messages dans les échanges", f: (r, id) => S.messages.filter(m => m.j === id && m.lieu !== "idees").length >= 3},
   {id: "idee", nom: "Force de proposition", d: "Proposer un sujet de cours", f: (r, id) => S.messages.some(m => m.j === id && m.lieu === "idees")},
-  {id: "regulier", nom: "Régulier·e", d: "Faire des QCM sur 3 semaines différentes", f: r => new Set(Object.values(r).flatMap(x => Object.keys(x.sem))).size >= 3},
-  {id: "champion", nom: "Meilleur·e de la semaine", d: "Finir premier·e d'une semaine", f: (r, id) => !!champions()[id]},
-  {id: "expert", nom: "Expert·e IA", d: "Moyenne d'au moins 8/10 sur 3 QCM ou plus", f: r => { const v = Object.values(r); return v.length >= 3 && v.reduce((a, b) => a + b.meilleur, 0) / v.length >= 8; }}
+  {id: "regulier", nom: "Régulier", d: "Faire des QCM sur 3 semaines différentes", f: r => new Set(Object.values(r).flatMap(x => Object.keys(x.sem))).size >= 3},
+  {id: "champion", nom: "Meilleur de la semaine", d: "Finir premier d'une semaine", f: (r, id) => !!champions()[id]},
+  {id: "expert", nom: "Expert IA", d: "Moyenne d'au moins 8/10 sur 3 QCM ou plus", f: r => { const v = Object.values(r); return v.length >= 3 && v.reduce((a, b) => a + b.meilleur, 0) / v.length >= 8; }}
 ];
 function badgesDe(id) { if (!id || !S.joueurs[id]) return []; const r = resultats(id); return BADGES.filter(b => { try { return b.f(r, id); } catch (e) { return false; } }); }
 function medaille(b, on) {
@@ -128,14 +128,14 @@ function bandeau() {
 }
 function vInscription() {
   if (inscrit()) {
-    view.innerHTML = `<div class="pan"><h1>Votre compte</h1><p>Vous êtes inscrit·e avec le pseudo <b>${esc(ME.pseudo)}</b>.</p><p>Votre <b>code de récupération</b>, à garder pour retrouver votre pseudo sur un autre appareil :</p><input type="text" readonly id="code" value="${esc(ME.cle)}"><div class="row" style="margin-top:10px"><button class="btn alt" id="cpc">Copier le code</button><button class="btn alt" id="out">Se déconnecter de cet appareil</button></div><p class="note" id="n"></p></div>`;
+    view.innerHTML = `<div class="pan"><h1>Votre compte</h1><p>Vous êtes inscrit avec le pseudo <b>${esc(ME.pseudo)}</b>.</p><p>Votre <b>code de récupération</b>, à garder pour retrouver votre pseudo sur un autre appareil :</p><input type="text" readonly id="code" value="${esc(ME.cle)}"><div class="row" style="margin-top:10px"><button class="btn alt" id="cpc">Copier le code</button><button class="btn alt" id="out">Se déconnecter de cet appareil</button></div><p class="note" id="n"></p></div>`;
     $("#cpc").onclick = async () => { try { await navigator.clipboard.writeText(ME.cle); $("#n").textContent = "Code copié."; } catch (e) { $("#code").select(); } };
     $("#out").onclick = () => { if ($("#out").dataset.s) { ME = null; saveMe(); location.hash = "#accueil"; render(); } else { $("#out").dataset.s = 1; $("#out").textContent = "Confirmer : avez-vous noté votre code ?"; } };
     return;
   }
   view.innerHTML = `<div class="pan hero pop"><span class="k">Bienvenue</span><h1>Choisissez votre pseudo</h1><p>Il apparaîtra dans les classements et les échanges, visibles par toute personne qui a le lien. N'utilisez pas votre vrai nom : c'est la minimisation des données vue au cours 3.</p></div>
   <form class="pan" id="fIns"><label for="ps"><b>Pseudo</b> (3 à 20 caractères : lettres, chiffres, - et _)</label><input type="text" id="ps" maxlength="20" autocomplete="off" required><p class="note" id="psErr"></p><button class="btn red">C'est parti</button></form>
-  <form class="pan" id="fCo"><h2>Déjà inscrit·e sur un autre appareil ?</h2><label for="ps2">Pseudo</label><input type="text" id="ps2" maxlength="20" autocomplete="off" required><label for="cl2">Code de récupération</label><input type="text" id="cl2" autocomplete="off" required><p class="note" id="coErr"></p><button class="btn alt">Me reconnecter</button></form>`;
+  <form class="pan" id="fCo"><h2>Déjà inscrit sur un autre appareil ?</h2><label for="ps2">Pseudo</label><input type="text" id="ps2" maxlength="20" autocomplete="off" required><label for="cl2">Code de récupération</label><input type="text" id="cl2" autocomplete="off" required><p class="note" id="coErr"></p><button class="btn alt">Me reconnecter</button></form>`;
   $("#fIns").onsubmit = async e => {
     e.preventDefault();
     const v = $("#ps").value.trim();
@@ -288,7 +288,7 @@ function renderFil(lieu) {
 /* ---------- Classement, idées, badges ---------- */
 function vClassement() {
   const cs = cours(), rows = classement(S.seg, S.segCours);
-  const titre = {semaine: "Meilleur·e de la semaine", annee: "Meilleur·e de l'année " + ANNEE.nom, cours: "Classement par cours"}[S.seg];
+  const titre = {semaine: "Meilleur de la semaine", annee: "Meilleur de l'année " + ANNEE.nom, cours: "Classement par cours"}[S.seg];
   const champL = Object.entries(champions()).sort((a, b) => b[1] - a[1]);
   view.innerHTML = bandeau() + `<h1>${titre}</h1>
   <div class="seg"><button data-s="semaine" class="${S.seg === "semaine" ? "on" : ""}">Semaine</button><button data-s="annee" class="${S.seg === "annee" ? "on" : ""}">Année</button><button data-s="cours" class="${S.seg === "cours" ? "on" : ""}">Par cours</button></div>
