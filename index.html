@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éthique IA, le club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un carnet d'étudiant vif et sérieux, qui donne envie de revenir chaque lundi.
+   IDEA: le tableau d'affichage d'un amphi : fiches de cours épinglées, classement à la craie rouge.
+   PICTURE: la carte « Cette semaine » (cours + votre rang) est l'image de l'accueil.
+   COLOUR and TYPE: pierre #e7e4df, noir, brique #c8371e, panneaux blancs ; nuit #171513. Schibsted Grotesk.
+   LAYOUT: mobile d'abord, une colonne, barre d'onglets en bas ; deux colonnes au-delà de 900px. */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#f0ece6);--mut:light-dark(#5d5750,#a8a097);--pan:light-dark(#ffffff,#221f1c);--line:light-dark(#d3cec7,#3a3531);--acc:#c8371e;--acc2:light-dark(#9e2914,#ff7a5e);--ok:light-dark(#1d6b3a,#6fd39a);--soft:light-dark(#f4f1ec,#2b2723)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(30px,6vw,46px);font-weight:800}h2{font-size:24px;font-weight:800}h3{font-size:18px;font-weight:700}
+p{margin:.3em 0 .8em;max-width:68ch}
+a{color:var(--acc2)}
+.wrap{max-width:1040px;margin:0 auto;padding:16px max(4vw,14px)}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(4vw,14px);max-width:1040px;margin:0 auto}
+.logo{font-weight:800;font-size:19px;display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink)}
+.logo svg{width:30px;height:30px}
+.me{font-size:14px;color:var(--mut);text-align:right}
+.me b{color:var(--ink)}
+.pan{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+.hero{background:var(--ink);color:var(--bg);border:0;position:relative;overflow:hidden}
+.hero .k{color:#ff9a84;font-weight:700;font-size:14px}
+.hero p{color:color-mix(in srgb,var(--bg) 82%,transparent)}
+.hero .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.stat{background:color-mix(in srgb,var(--bg) 10%,transparent);border-radius:10px;padding:10px}
+.stat b{display:block;font-size:clamp(24px,6vw,34px);line-height:1;color:var(--bg)}
+.stat span{font-size:13px}
+.hero svg.pin{position:absolute;right:-30px;top:-30px;width:170px;height:170px;opacity:.9;pointer-events:none}
+.grid{display:grid;gap:16px}
+@media(min-width:900px){.grid.two{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font:700 16px "Schibsted Grotesk",sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn.red{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.small{min-height:36px;padding:6px 10px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.hero .btn{background:var(--acc);border-color:var(--acc);color:#fff}
+.hero .btn.alt{background:transparent;border-color:var(--bg);color:var(--bg)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{display:block;text-decoration:none;color:inherit;background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.card:hover{border-color:var(--ink)}
+.num{display:inline-block;font-weight:800;color:var(--acc2);font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:var(--soft);color:var(--mut)}
+.tag.ok{color:var(--ok)}
+.tag.new{background:var(--acc);color:#fff}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--pan);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px;min-height:58px;font-size:12px;font-weight:600;color:var(--mut);text-decoration:none}
+nav.tabs a svg{width:22px;height:22px}
+nav.tabs a.on{color:var(--acc2)}
+.points li{margin-bottom:8px}
+.q{font-size:19px;font-weight:700;margin:8px 0 12px}
+.ch{display:block;width:100%;text-align:left;min-height:48px;margin:0 0 8px;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--pan);color:var(--ink);font:500 16px "Schibsted Grotesk",sans-serif;cursor:pointer}
+.ch:hover:not(:disabled){border-color:var(--ink)}
+.ch.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--pan))}
+.ch.bad{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--pan))}
+.expl{border-left:4px solid var(--acc);padding:8px 12px;background:var(--soft);border-radius:0 8px 8px 0;margin:8px 0 14px}
+.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;background:var(--acc)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.r,th.r{text-align:right;white-space:nowrap}
+tr.mine td{background:color-mix(in srgb,var(--acc) 10%,transparent);font-weight:700}
+.rank{font-weight:800;width:2.4em}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{min-height:40px;padding:6px 14px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 15px "Schibsted Grotesk",sans-serif;cursor:pointer}
+.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+textarea,input[type=text]{width:100%;font:16px "Schibsted Grotesk",sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--line);background:var(--pan);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.msg{padding:12px 0;border-bottom:1px solid var(--line)}
+.msg .h{font-size:14px;color:var(--mut);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.msg .h b{color:var(--ink)}
+.msg .t{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}
+.msg .rep{margin-left:18px;border-left:3px solid var(--line);padding-left:12px}
+.linkbtn{background:none;border:0;color:var(--acc2);font:600 14px "Schibsted Grotesk",sans-serif;cursor:pointer;padding:6px 4px;min-height:32px}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.bdg{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.bdg svg{width:64px;height:64px}
+.bdg.off{opacity:.45;filter:grayscale(1)}
+.bdg b{display:block;margin-top:6px}
+.bdg small{color:var(--mut);font-size:13px;display:block}
+.note{font-size:14px;color:var(--mut)}
+.warn{background:color-mix(in srgb,var(--acc) 12%,var(--pan));border:1px solid var(--acc);border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+.res li{margin-bottom:10px}
+.res small{color:var(--mut);display:block}
+.empty{color:var(--mut);font-style:italic;padding:8px 0}
+.hide{display:none!important}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:9;max-width:90vw}
+@media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}}
+@media(max-width:600px){table{font-size:14px}.hero svg.pin{width:120px;height:120px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#accueil" aria-label="Accueil">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#c8371e"/><path d="M12 26c3-9 13-9 16 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="15" cy="16" r="2.4" fill="#fff"/><circle cx="25" cy="16" r="2.4" fill="#fff"/></svg>
+    Éthique IA
+  </a>
+  <div class="me" id="me">Chargement…</div>
+</header>
+<main class="wrap" id="view"><p class="note">Chargement de l'application…</p></main>
+<nav class="tabs" aria-label="Navigation principale">
+  <a href="#accueil" data-r="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+  <a href="#cours" data-r="cours"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-4a2 2 0 0 0-2 2"/></svg>Cours</a>
+  <a href="#classement" data-r="classement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21V11H3v10zM15 21V4h-5v17zM21 21v-7h-5v7z"/></svg>Classement</a>
+  <a href="#idees" data-r="idees"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg>Idées</a>
+  <a href="#badges" data-r="badges"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg>Badges</a>
+</nav>
+
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

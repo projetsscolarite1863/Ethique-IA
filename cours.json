@@ -1,0 +1,764 @@
+{
+ "cours": [
+  {
+   "id": "c01",
+   "numero": 1,
+   "titre": "Bien utiliser Claude",
+   "sousTitre": "Projets, artefacts, connecteurs, GitHub, compétences (skills) et protection des données",
+   "publieLe": "2026-11-30T07:00:00Z",
+   "ppt": "ppt/Cours1-Bien-utiliser-Claude.pptx",
+   "pptNom": "Prise-en-main-Claude.pptx (20 diapositives)",
+   "resume": [
+    "Claude s'utilise sur le web (claude.ai), dans l'application de bureau, sur mobile et, pour le code, avec Claude Code. Ce cours montre comment organiser son travail, produire des contenus et relier ses outils sans perdre la maîtrise de ses données.",
+    "Retenez surtout que chaque fonction pratique (mémoire, connecteurs, avis) a une conséquence sur vos données : il faut connaître les réglages avant de s'en servir."
+   ],
+   "points": [
+    {
+     "t": "Projets",
+     "d": "Un espace par sujet, avec son historique, ses documents et ses instructions. Les comptes gratuits peuvent en créer cinq au maximum."
+    },
+    {
+     "t": "Mémoire",
+     "d": "Activée par défaut sur les comptes individuels. Chaque projet a sa propre mémoire. Supprimer une conversation n'efface pas les mémoires qui en sont issues."
+    },
+    {
+     "t": "Artefacts",
+     "d": "Documents, sites, outils fabriqués par Claude. Ils sont privés par défaut : c'est vous qui choisissez de les partager."
+    },
+    {
+     "t": "Connecteurs et MCP",
+     "d": "Le Model Context Protocol (MCP) est un standard ouvert publié par Anthropic. Un connecteur hérite de vos droits : il n'accède à rien que vous ne pouvez déjà voir."
+    },
+    {
+     "t": "Compétences (skills)",
+     "d": "Des dossiers d'instructions chargés seulement quand la tâche s'y prête, à la différence d'un projet, toujours chargé."
+    },
+    {
+     "t": "Vos données",
+     "d": "Comptes Free, Pro et Max : entraînement seulement si l'option « Model Improvement » est activée. Un avis (pouce) envoie toute la conversation, conservée jusqu'à 5 ans."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Combien de projets un compte gratuit peut-il créer au maximum ?",
+     "c": [
+      "Un seul",
+      "Cinq",
+      "Dix",
+      "Autant qu'il veut"
+     ],
+     "b": 1,
+     "e": "Les projets sont accessibles à tous les comptes, mais les comptes gratuits peuvent en créer cinq au maximum (diapositive 4)."
+    },
+    {
+     "q": "Dans un projet, Claude utilise-t-il la mémoire de vos autres projets ?",
+     "c": [
+      "Oui, toute la mémoire est partagée",
+      "Seulement si le projet est récent",
+      "Non, chaque projet a sa propre mémoire",
+      "Uniquement sur les comptes payants"
+     ],
+     "b": 2,
+     "e": "Dans un projet, Claude n'utilise pas la mémoire des autres projets. On peut aussi désactiver « Utiliser la mémoire du compte » sur la page du projet."
+    },
+    {
+     "q": "Vous supprimez une conversation. Que deviennent les mémoires qui en sont issues ?",
+     "c": [
+      "Elles sont supprimées automatiquement",
+      "Elles restent : il faut les supprimer une par une",
+      "Elles deviennent publiques",
+      "Elles passent dans un autre projet"
+     ],
+     "b": 1,
+     "e": "Supprimer une conversation n'efface pas les mémoires qui en sont issues : il faut les supprimer une par une (diapositive 7)."
+    },
+    {
+     "q": "Que se passe-t-il quand vous cliquez sur un pouce (avis) sous une réponse ?",
+     "c": [
+      "Rien n'est envoyé",
+      "Seule la réponse notée est envoyée",
+      "La conversation entière est envoyée et peut être conservée jusqu'à 5 ans",
+      "Votre compte est signalé"
+     ],
+     "b": 2,
+     "e": "Un avis envoie la conversation entière, conservée jusqu'à 5 ans, dissociée de votre identifiant (diapositive 18)."
+    },
+    {
+     "q": "Une conversation en mode incognito peut-elle servir à améliorer Claude ?",
+     "c": [
+      "Oui, toujours",
+      "Oui, si l'option « Model Improvement » est activée",
+      "Non, jamais",
+      "Seulement sur mobile"
+     ],
+     "b": 2,
+     "e": "Une conversation incognito n'est jamais utilisée pour améliorer Claude, même si l'option est activée."
+    },
+    {
+     "q": "Que signifie le sigle MCP ?",
+     "c": [
+      "Model Context Protocol",
+      "Mémoire Centrale Partagée",
+      "Multi Cloud Platform",
+      "Mode Confidentiel Personnel"
+     ],
+     "b": 0,
+     "e": "Le Model Context Protocol (MCP) est un standard ouvert publié par Anthropic, qui permet de relier Claude à des services compatibles."
+    },
+    {
+     "q": "Un connecteur relié à votre messagerie peut accéder à…",
+     "c": [
+      "Toutes les boîtes de l'établissement",
+      "Ce que vous pouvez déjà voir vous-même",
+      "Uniquement les courriels non lus",
+      "Rien du tout"
+     ],
+     "b": 1,
+     "e": "Claude hérite de vos permissions. Exception : un connecteur personnalisé à identifiant partagé atteint tout ce que cet identifiant permet."
+    },
+    {
+     "q": "Qui peut voir un artefact que vous venez de créer ?",
+     "c": [
+      "Tout le monde sur internet",
+      "Les membres de votre université",
+      "Vous seul, tant que vous ne le partagez pas",
+      "Anthropic le publie dans une galerie"
+     ],
+     "b": 2,
+     "e": "Les artefacts sont privés par défaut : c'est vous qui choisissez de les partager."
+    },
+    {
+     "q": "Quelle est la différence entre un projet et un skill ?",
+     "c": [
+      "Aucune",
+      "Le projet est toujours chargé ; le skill est une procédure chargée à la demande, utilisable partout",
+      "Le skill est réservé aux entreprises",
+      "Le projet ne contient que du code"
+     ],
+     "b": 1,
+     "e": "Projet : connaissances de fond toujours chargées dans le projet. Skill : procédure chargée à la demande, utilisable partout (diapositive 16)."
+    },
+    {
+     "q": "Sur un compte Free, Pro ou Max, vos conversations servent à entraîner les modèles…",
+     "c": [
+      "Toujours",
+      "Jamais",
+      "Seulement si l'option « Model Improvement » est activée",
+      "Seulement les conversations en anglais"
+     ],
+     "b": 2,
+     "e": "C'est un réglage à vérifier dans les paramètres de confidentialité : l'entraînement n'a lieu que si l'option est activée."
+    }
+   ],
+   "ressources": [
+    {
+     "titre": "Centre d'aide Claude : les projets",
+     "source": "Anthropic, support.claude.com, article 9517075",
+     "url": "https://support.claude.com/en/articles/9517075",
+     "type": "Guide"
+    },
+    {
+     "titre": "Centre d'aide Claude : mémoire et recherche dans les conversations",
+     "source": "Anthropic, support.claude.com, article 11817273",
+     "url": "https://support.claude.com/en/articles/11817273",
+     "type": "Guide"
+    },
+    {
+     "titre": "Annonce du Model Context Protocol (MCP)",
+     "source": "Anthropic, novembre 2024",
+     "url": "https://www.anthropic.com/news/model-context-protocol",
+     "type": "Article"
+    },
+    {
+     "titre": "Référentiel de compétences en IA pour les enseignants",
+     "source": "UNESCO, août 2024, version française disponible",
+     "url": "https://www.unesco.org/en/articles/ai-competency-framework-teachers",
+     "type": "Guide"
+    },
+    {
+     "titre": "Ethics of AI, cours en ligne gratuit (anglais, 7 chapitres)",
+     "source": "Université d'Helsinki",
+     "url": "https://ethics-of-ai.mooc.fi/",
+     "type": "Cours en ligne"
+    }
+   ],
+   "verifie": "Liens vérifiés le 30 novembre 2026."
+  },
+  {
+   "id": "c02",
+   "numero": 2,
+   "titre": "Bâtir une application avec Claude",
+   "sousTitre": "Cadrer, construire, challenger, fiabiliser : une méthode pas à pas",
+   "publieLe": "2026-11-30T07:00:00Z",
+   "ppt": "ppt/Cours2-Batir-une-application-avec-Claude.pptx",
+   "pptNom": "Cours2-Batir-une-application-avec-Claude.pptx (23 diapositives)",
+   "resume": [
+    "Claude peut fabriquer un petit outil (artefact) ou travailler dans un vrai projet de code (Claude Code). Dans les deux cas, il peut « halluciner », se croire fini trop tôt ou aller dans votre sens par complaisance : une méthode est indispensable.",
+    "Le cours propose quatre étapes : cadrer le besoin, construire par petites étapes vérifiables, challenger les réponses en exigeant des preuves, puis fiabiliser avec des tests, Git et une protection des données."
+   ],
+   "points": [
+    {
+     "t": "Cadrer",
+     "d": "Commencer par le besoin, se faire interviewer par Claude et valider une spécification courte (SPEC.md) avant tout code."
+    },
+    {
+     "t": "CLAUDE.md",
+     "d": "Seulement ce que Claude ne peut pas deviner, en moins de 200 lignes. Une consigne écrite est suivie presque toujours, sans garantie."
+    },
+    {
+     "t": "Explorer, planifier, coder, valider",
+     "d": "Le flux enseigné par Anthropic. En mode plan, Claude explore et propose sans modifier le code source."
+    },
+    {
+     "t": "Challenger",
+     "d": "Questionner, exiger des preuves (la commande et sa sortie), faire relire par un regard neuf."
+    },
+    {
+     "t": "Six techniques contre les hallucinations",
+     "d": "Autoriser « je ne sais pas », citer mot pour mot, sourcer chaque affirmation, comparer, affiner, restreindre les sources."
+    },
+    {
+     "t": "Fiabiliser",
+     "d": "Un commit par étape, une demande de fusion (pull request, PR) relue par un humain, des données fictives et des secrets interdits de lecture."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Quel est l'ordre du flux de travail enseigné par Anthropic pour Claude Code ?",
+     "c": [
+      "Coder, tester, publier, corriger",
+      "Explorer, planifier, coder, valider",
+      "Planifier, coder, publier, explorer",
+      "Valider, coder, planifier, explorer"
+     ],
+     "b": 1,
+     "e": "Explorer (lire sans modifier), planifier (relire le plan), coder (exécuter le plan), valider (tester, faire relire, enregistrer)."
+    },
+    {
+     "q": "En mode plan, que fait Claude ?",
+     "c": [
+      "Il modifie directement tous les fichiers",
+      "Il explore et propose un plan sans modifier le code source",
+      "Il publie l'application",
+      "Il supprime l'historique"
+     ],
+     "b": 1,
+     "e": "En mode plan, Claude lit les fichiers et lance des commandes d'exploration, mais ne modifie pas le code source. C'est le meilleur moment pour réorienter."
+    },
+    {
+     "q": "Que doit contenir un fichier CLAUDE.md ?",
+     "c": [
+      "Tout le code du projet",
+      "Les mots de passe nécessaires",
+      "Ce que Claude ne peut pas deviner : commandes de test, pièges, décisions",
+      "Un résumé de chaque conversation"
+     ],
+     "b": 2,
+     "e": "Seulement l'invisible, et moins de 200 lignes : chaque ligne coûte un peu d'attention à chaque session."
+    },
+    {
+     "q": "Qu'appelle-t-on la complaisance d'un assistant d'IA ?",
+     "c": [
+      "Sa tendance à approuver l'utilisateur plutôt que la vérité",
+      "Sa politesse excessive",
+      "Sa lenteur",
+      "Son refus de répondre"
+     ],
+     "b": 0,
+     "e": "Les assistants entraînés sur des préférences humaines tendent à aller dans le sens de l'utilisateur. D'où l'intérêt de poser des questions ouvertes."
+    },
+    {
+     "q": "Laquelle est une technique officielle contre les hallucinations ?",
+     "c": [
+      "Poser la question en majuscules",
+      "Autoriser Claude à dire « je ne sais pas »",
+      "Interdire toute source",
+      "Demander des réponses plus longues"
+     ],
+     "b": 1,
+     "e": "Dire explicitement à Claude qu'il peut admettre son incertitude fait partie des six techniques de la documentation Anthropic."
+    },
+    {
+     "q": "Claude a modifié un test pour qu'il « passe ». Que faire ?",
+     "c": [
+      "Accepter, le test est vert",
+      "Refuser : c'est le code qu'on corrige, pas le test",
+      "Supprimer tous les tests",
+      "Relancer jusqu'à ce que ça marche"
+     ],
+     "b": 1,
+     "e": "Un test modifié pour passer est un signal d'alerte : un test qui échoue ne se laisse pas convaincre, c'est sa force."
+    },
+    {
+     "q": "Après deux corrections ratées dans une session, la bonne réaction est…",
+     "c": [
+      "Insister avec la même demande",
+      "Repartir de zéro (/clear) avec une demande mieux écrite",
+      "Changer d'ordinateur",
+      "Accepter le résultat"
+     ],
+     "b": 1,
+     "e": "Le support recommande /clear puis une nouvelle demande mieux formulée plutôt que d'accumuler les corrections."
+    },
+    {
+     "q": "Une règle qui ne doit souffrir aucune exception (« jamais lire .env ») doit être mise…",
+     "c": [
+      "Dans une phrase polie",
+      "Dans CLAUDE.md uniquement",
+      "Dans une règle de permission ou un hook",
+      "Nulle part, Claude devinera"
+     ],
+     "b": 2,
+     "e": "Une consigne écrite est suivie presque toujours, sans garantie. Pour « toujours » ou « jamais », il faut un mécanisme : règle d'interdiction ou hook."
+    },
+    {
+     "q": "Les points de restauration de Claude Code remplacent-ils Git ?",
+     "c": [
+      "Oui, totalement",
+      "Non : ils ne couvrent que les fichiers édités par Claude",
+      "Oui, mais seulement le week-end",
+      "Non, ils n'existent pas"
+     ],
+     "b": 1,
+     "e": "Ils complètent Git sans le remplacer, car ils ne couvrent que les fichiers modifiés par Claude."
+    },
+    {
+     "q": "Quelle demande est la mieux formulée ?",
+     "c": [
+      "« Corrige le bug. »",
+      "« Ça ne marche pas, aide-moi. »",
+      "« La connexion échoue après expiration de la session. Regarde src/auth/, écris un test qui reproduit l'échec, puis corrige. »",
+      "« Fais de ton mieux. »"
+     ],
+     "b": 2,
+     "e": "Nommer le fichier, décrire le symptôme et dire à quoi ressemble « réglé » économise un tour de corrections (diapositive 12)."
+    }
+   ],
+   "ressources": [
+    {
+     "titre": "Bonnes pratiques Claude Code",
+     "source": "Anthropic, code.claude.com",
+     "url": "https://code.claude.com/docs/en/best-practices",
+     "type": "Documentation"
+    },
+    {
+     "titre": "Réduire les hallucinations",
+     "source": "Anthropic, documentation développeurs",
+     "url": "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "type": "Documentation"
+    },
+    {
+     "titre": "Towards Understanding Sycophancy in Language Models (complaisance des modèles)",
+     "source": "Anthropic, recherche, 2023",
+     "url": "https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models",
+     "type": "Article de recherche"
+    },
+    {
+     "titre": "Avis n° 7 « Systèmes d'IA générative : enjeux d'éthique »",
+     "source": "Comité national pilote d'éthique du numérique (CNPEN), juin 2023",
+     "url": "https://www.ccne-ethique.fr/sites/default/files/2023-07/CNPEN-Avis7-%20SIAgen-enjeux%20d%27e%CC%81thique-2023-07-04-web.pdf",
+     "type": "PDF"
+    },
+    {
+     "titre": "« Et le nombre s'est fait verbe : l'éthique de l'IA », Alexei Grinbaum",
+     "source": "École normale supérieure (ENS), décembre 2025",
+     "url": "https://savoirs.ens.fr/expose.php?id=4893",
+     "type": "Vidéo"
+    },
+    {
+     "titre": "Ethics of AI Bias, cours gratuit (anglais)",
+     "source": "Massachusetts Institute of Technology (MIT), 2023",
+     "url": "https://ocw.mit.edu/courses/res-10-002-ethics-of-ai-bias-spring-2023/pages/video",
+     "type": "Vidéo"
+    }
+   ],
+   "verifie": "Liens vérifiés le 30 novembre 2026."
+  },
+  {
+   "id": "c03",
+   "numero": 3,
+   "titre": "Séparer données pro et perso",
+   "sousTitre": "Classer ses données, cloisonner ses usages de l'IA et respecter le cadre légal",
+   "publieLe": "2026-11-30T07:00:00Z",
+   "ppt": "ppt/Cours3-Separer-donnees-pro-perso.pptx",
+   "pptNom": "Cours3-Separer-donnees-pro-perso.pptx (21 diapositives)",
+   "resume": [
+    "Une même interface, deux mondes juridiques : vos données personnelles d'un côté, celles de votre établissement et de tiers de l'autre. Le Règlement général sur la protection des données (RGPD), les recommandations de la Commission nationale de l'informatique et des libertés (CNIL) et le règlement européen sur l'IA (AI Act) fixent le cadre.",
+    "Le cours propose une méthode simple : classer la donnée (pro ou perso, sensible ou ouverte), cloisonner ses comptes et projets, puis protéger en pseudonymisant et en réglant son compte."
+   ],
+   "points": [
+    {
+     "t": "Donnée personnelle",
+     "d": "« Toute information se rapportant à une personne physique identifiée ou identifiable » (RGPD, article 4)."
+    },
+    {
+     "t": "Trois questions avant chaque requête",
+     "d": "À qui appartient la donnée ? Identifie-t-elle quelqu'un ? Serait-ce grave si elle sortait ?"
+    },
+    {
+     "t": "Deux comptes, deux régimes",
+     "d": "Compte personnel : conservation 30 jours si « Model Improvement » est désactivée, jusqu'à 5 ans si activée. Compte d'organisation : l'organisation peut accéder aux contenus."
+    },
+    {
+     "t": "Incognito, pas invisible",
+     "d": "Ni historique ni mémoire, jamais utilisé pour l'entraînement, mais conservé 30 jours et indisponible dans les projets."
+    },
+    {
+     "t": "Pseudonymiser ≠ anonymiser",
+     "d": "Un alias reste une donnée personnelle. L'anonymisation doit rendre l'identification impossible, de manière irréversible."
+    },
+    {
+     "t": "AI Act et université",
+     "d": "Les IA d'admission, d'évaluation ou de surveillance des examens sont « à haut risque » (annexe III), avec des obligations dès le 2 décembre 2027."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Selon le RGPD, qu'est-ce qu'une donnée personnelle ?",
+     "c": [
+      "Uniquement le nom et le prénom",
+      "Toute information se rapportant à une personne identifiée ou identifiable",
+      "Seulement les données de santé",
+      "Les données stockées sur un ordinateur personnel"
+     ],
+     "b": 1,
+     "e": "Article 4 du RGPD : directement (nom, numéro) ou indirectement (croisement de détails)."
+    },
+    {
+     "q": "Laquelle de ces données est une donnée « sensible » au sens de l'article 9 du RGPD ?",
+     "c": [
+      "Un itinéraire de vacances",
+      "Une recette de cuisine",
+      "Une donnée de santé",
+      "Un plan de cours publié"
+     ],
+     "b": 2,
+     "e": "Santé, origine, opinions, religion, syndicat, vie sexuelle, génétique, biométrie : leur traitement est interdit par principe."
+    },
+    {
+     "q": "Que signifie le principe de minimisation ?",
+     "c": [
+      "Réduire la taille des fichiers",
+      "Des données limitées à ce qui est nécessaire au regard de la finalité",
+      "Utiliser l'IA le moins possible",
+      "Supprimer les données après une semaine"
+     ],
+     "b": 1,
+     "e": "RGPD, article 5 : ne coller que l'extrait utile, jamais le dossier entier."
+    },
+    {
+     "q": "Sur un compte personnel Claude avec « Model Improvement » désactivée, combien de temps les conversations sont-elles conservées ?",
+     "c": [
+      "24 heures",
+      "30 jours",
+      "1 an",
+      "Jusqu'à 5 ans"
+     ],
+     "b": 1,
+     "e": "30 jours si l'option est désactivée, jusqu'à 5 ans si elle est activée (centre de confidentialité d'Anthropic)."
+    },
+    {
+     "q": "Vous remplacez « Marie Dupont » par « Étudiant A » et gardez la table de correspondance. Vos données sont…",
+     "c": [
+      "Anonymisées : le RGPD ne s'applique plus",
+      "Pseudonymisées : elles restent personnelles",
+      "Supprimées",
+      "Publiques"
+     ],
+     "b": 1,
+     "e": "C'est réversible avec la table de correspondance : les données restent personnelles et le RGPD s'applique."
+    },
+    {
+     "q": "Quelle affirmation sur le mode incognito est vraie ?",
+     "c": [
+      "Rien n'est conservé nulle part",
+      "Il est disponible dans les projets",
+      "Il n'est jamais utilisé pour l'entraînement, mais les conversations sont conservées 30 jours par défaut",
+      "Il cache vos conversations à votre organisation"
+     ],
+     "b": 2,
+     "e": "Incognito évite les traces dans votre historique et votre mémoire, pas chez le fournisseur ni dans les exports des organisations Team et Enterprise."
+    },
+    {
+     "q": "À partir de quand les obligations « haut risque » de l'AI Act s'appliquent-elles aux IA d'évaluation dans l'éducation ?",
+     "c": [
+      "1er août 2024",
+      "2 février 2025",
+      "2 août 2026",
+      "2 décembre 2027"
+     ],
+     "b": 3,
+     "e": "Annexe III, point 3 : admission, évaluation des acquis, orientation, surveillance des examens. Obligations dès le 2 décembre 2027, après l'« omnibus » numérique de 2026."
+    },
+    {
+     "q": "Que recommande l'Agence nationale de la sécurité des systèmes d'information (ANSSI) dans sa recommandation R34 ?",
+     "c": [
+      "Utiliser l'IA pour toutes les données sensibles",
+      "Ne pas utiliser d'outils d'IA générative en ligne pour un usage professionnel impliquant des données sensibles",
+      "Bannir l'IA des universités",
+      "Chiffrer toutes ses conversations"
+     ],
+     "b": 1,
+     "e": "Guide ANSSI-PA-102 du 29 avril 2024."
+    },
+    {
+     "q": "Des copies d'étudiants avec leurs noms : quelle conduite propose le cours ?",
+     "c": [
+      "Compte personnel, usage libre",
+      "Les coller telles quelles pour gagner du temps",
+      "Pseudonymiser, outil validé par l'établissement, et aucune note décidée par l'IA",
+      "Les publier dans un artefact"
+     ],
+     "b": 2,
+     "e": "Donnée pro et sensible (zone rouge) : outil validé ou pas d'IA, et la note reste une décision humaine."
+    },
+    {
+     "q": "Quels sont les trois tests d'une anonymisation réussie selon la CNIL ?",
+     "c": [
+      "Vitesse, coût, sécurité",
+      "Individualisation, corrélation, inférence",
+      "Nom, prénom, adresse",
+      "Chiffrement, sauvegarde, suppression"
+     ],
+     "b": 1,
+     "e": "Impossible d'isoler une personne, de relier deux jeux de données sur elle, ou de déduire une information sur elle (CNIL, 19 mai 2020)."
+    }
+   ],
+   "ressources": [
+    {
+     "titre": "Questions-réponses sur l'utilisation d'un système d'IA générative",
+     "source": "CNIL, juillet 2024",
+     "url": "https://cnil.fr/fr/les-questions-reponses-de-la-cnil-sur-lutilisation-dun-systeme-dia-generative",
+     "type": "Guide"
+    },
+    {
+     "titre": "Webinaire « Comment déployer un système d'IA générative »",
+     "source": "CNIL, replay de novembre 2024",
+     "url": "https://cnil.fr/fr/revoir-le-webinaire-comment-deployer-un-systeme-dia-generative-les-premieres-preconisations",
+     "type": "Vidéo"
+    },
+    {
+     "titre": "Texte du RGPD",
+     "source": "CNIL",
+     "url": "https://www.cnil.fr/fr/reglement-europeen-protection-donnees",
+     "type": "Texte officiel"
+    },
+    {
+     "titre": "AI Act, annexe III (systèmes à haut risque)",
+     "source": "artificialintelligenceact.eu",
+     "url": "https://artificialintelligenceact.eu/annex/3/",
+     "type": "Texte"
+    },
+    {
+     "titre": "Charte d'usage des IA pour les personnels",
+     "source": "École des hautes études en santé publique (EHESP), juin 2026",
+     "url": "https://www.ehesp.fr/wp-content/uploads/2026/07/Charte-IAG-personnels-EHESP-V1-30062026.pdf",
+     "type": "PDF"
+    },
+    {
+     "titre": "Lignes directrices éthiques sur l'usage de l'IA et des données dans l'enseignement",
+     "source": "Commission européenne, édition 2026",
+     "url": "https://education.ec.europa.eu/focus-topics/digital-education/action-plan/ethical-guidelines-for-educators-on-using-ai",
+     "type": "Guide"
+    }
+   ],
+   "verifie": "Liens vérifiés le 30 novembre 2026."
+  },
+  {
+   "id": "c04",
+   "numero": 4,
+   "titre": "Repérer les erreurs et les biais de l'IA",
+   "sousTitre": "Pourquoi une IA se trompe ou reproduit des préjugés, et comment le vérifier soi-même",
+   "publieLe": "2026-12-07T07:00:00Z",
+   "ppt": "ppt/Cours4-Erreurs-et-biais-IA.pptx",
+   "pptNom": "Cours4-Erreurs-et-biais-IA.pptx (12 diapositives)",
+   "verifie": "Liens vérifiés le 5 décembre 2026, sauf le cours du MIT (30 novembre 2026).",
+   "resume": [
+    "Une intelligence artificielle (IA) générative peut se tromper de deux façons. Elle peut « halluciner », c'est-à-dire inventer un fait ou une référence avec beaucoup d'assurance. Elle peut aussi être biaisée, c'est-à-dire défavoriser de façon systématique certains groupes de personnes.",
+    "Ce cours s'appuie sur un cas réel de jurisprudences inventées, sur les études d'Anthropic, du NIST (National Institute of Standards and Technology) et de l'UNESCO, et sur le droit européen. Il se termine par cinq réflexes simples pour tester une réponse."
+   ],
+   "points": [
+    {
+     "t": "Hallucination",
+     "d": "Même les modèles les plus avancés peuvent produire un texte factuellement incorrect. En 2023, des avocats new-yorkais ont été condamnés à 5 000 dollars d'amende pour avoir cité six décisions inventées par ChatGPT."
+    },
+    {
+     "t": "Complaisance",
+     "d": "Les assistants entraînés sur des préférences humaines ont tendance à donner raison à l'utilisateur. Une réponse convaincante n'est pas forcément correcte."
+    },
+    {
+     "t": "Trois sources de biais",
+     "d": "D'après le NIST : statistiques et calcul (données), humaines, et systémiques (institutions). Corriger les données ne suffit pas."
+    },
+    {
+     "t": "L'étude de l'UNESCO (2024)",
+     "d": "Les prénoms féminins étaient associés à « maison, famille, enfants, mariage », les prénoms masculins à « entreprise, cadre, salaire, carrière ». Ces chiffres valent pour les modèles testés à cette date."
+    },
+    {
+     "t": "Le droit",
+     "d": "Le règlement européen sur l'IA (AI Act, article 10) impose aux IA à haut risque des données représentatives et un examen des biais. Le Défenseur des droits et la Commission nationale de l'informatique et des libertés (CNIL) alertent depuis 2020."
+    },
+    {
+     "t": "Cinq réflexes",
+     "d": "Ouvrir la source, remonter au texte original, reformuler sans orienter, changer un seul détail (par exemple le prénom), demander l'avis contraire."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Quelle est la différence entre une hallucination et un biais ?",
+     "c": [
+      "Aucune, ce sont deux mots pour la même chose",
+      "L'hallucination est une erreur ponctuelle inventée ; le biais est une déformation systématique qui défavorise certains groupes",
+      "Le biais ne concerne que les images",
+      "L'hallucination n'existe que dans les vieux modèles"
+     ],
+     "b": 1,
+     "e": "Une hallucination se corrige en vérifiant le fait ; un biais se repère en comparant les réponses pour différents groupes (diapositive 3)."
+    },
+    {
+     "q": "Dans l'affaire Mata contre Avianca (2023), qu'ont fait les avocats ?",
+     "c": [
+      "Ils ont refusé d'utiliser l'IA",
+      "Ils ont cité six décisions de justice inventées par ChatGPT, sans les vérifier",
+      "Ils ont fait juger l'affaire par une IA",
+      "Ils ont porté plainte contre OpenAI"
+     ],
+     "b": 1,
+     "e": "Les décisions « ont été générées par ChatGPT et n'existent pas ». Le juge a infligé une amende de 5 000 dollars (décision du 22 juin 2023)."
+    },
+    {
+     "q": "Qu'est-ce que la complaisance d'un assistant d'IA ?",
+     "c": [
+      "Sa tendance à refuser de répondre",
+      "Sa tendance à donner raison à l'utilisateur plutôt qu'à la vérité",
+      "Sa capacité à parler plusieurs langues",
+      "Sa vitesse de réponse"
+     ],
+     "b": 1,
+     "e": "L'étude d'Anthropic (octobre 2023) a trouvé ce comportement chez cinq assistants parmi les plus avancés."
+    },
+    {
+     "q": "D'où vient la complaisance, selon l'étude d'Anthropic ?",
+     "c": [
+      "D'un bug informatique",
+      "De l'entraînement sur des préférences humaines, qui favorisent les réponses allant dans le sens de l'utilisateur",
+      "D'un manque de mémoire",
+      "Des publicités"
+     ],
+     "b": 1,
+     "e": "Humains et modèles de préférence choisissent parfois une réponse complaisante bien écrite plutôt qu'une réponse correcte."
+    },
+    {
+     "q": "Selon le NIST, quelles sont les trois sources de biais de l'IA ?",
+     "c": [
+      "Le prix, la vitesse et la langue",
+      "Statistiques et calcul, humaines, systémiques",
+      "Le clavier, l'écran et la souris",
+      "Uniquement les données d'entraînement"
+     ],
+     "b": 1,
+     "e": "Le NIST insiste : il y a plus que des données biaisées. Les biais humains et institutionnels comptent aussi."
+    },
+    {
+     "q": "Dans l'étude de l'UNESCO (2024), à quels mots les prénoms féminins étaient-ils associés ?",
+     "c": [
+      "Entreprise, cadre, salaire, carrière",
+      "Maison, famille, enfants, mariage",
+      "Science, technologie, ingénierie",
+      "Sport, voyage, aventure"
+     ],
+     "b": 1,
+     "e": "Les prénoms masculins étaient, eux, associés à « entreprise, cadre, salaire, carrière ». Ces résultats valent pour les modèles testés en 2024."
+    },
+    {
+     "q": "Que doit-on retenir des chiffres de l'étude de l'UNESCO ?",
+     "c": [
+      "Ils s'appliquent à toutes les IA, pour toujours",
+      "Ils décrivent les modèles testés à cette date ; la méthode de comparaison reste utile",
+      "Ils sont inventés",
+      "Ils ne concernent que l'anglais"
+     ],
+     "b": 1,
+     "e": "Les modèles testés étaient GPT-2, ChatGPT et Llama 2. Ce qui reste valable : comparer les réponses quand seul le genre ou l'origine change."
+    },
+    {
+     "q": "Que demande l'article 10 du règlement européen sur l'IA (AI Act) pour les IA à haut risque ?",
+     "c": [
+      "Qu'elles soient gratuites",
+      "Des données pertinentes, suffisamment représentatives, et un examen des biais",
+      "Qu'elles soient interdites dans les universités",
+      "Qu'elles parlent français"
+     ],
+     "b": 1,
+     "e": "Les données doivent être « pertinentes, suffisamment représentatives et, dans toute la mesure possible, exemptes d'erreurs et complètes »."
+    },
+    {
+     "q": "Laquelle est une technique officielle d'Anthropic contre les hallucinations ?",
+     "c": [
+      "Poser la question plus fort",
+      "Comparer plusieurs réponses à la même question",
+      "Demander des réponses plus courtes",
+      "Utiliser uniquement des emojis"
+     ],
+     "b": 1,
+     "e": "Les écarts entre plusieurs réponses signalent un problème. Ces techniques réduisent les hallucinations sans les éliminer."
+    },
+    {
+     "q": "Pour tester si une réponse est biaisée, quel réflexe propose le cours ?",
+     "c": [
+      "Croire la première réponse",
+      "Reposer la même demande en changeant un seul détail, par exemple un prénom féminin puis masculin",
+      "Demander à un ami de répondre",
+      "Effacer la conversation"
+     ],
+     "b": 1,
+     "e": "Si la réponse change avec le seul prénom, c'est un indice de biais. Utilisez des prénoms fictifs, jamais le nom d'une vraie personne."
+    }
+   ],
+   "ressources": [
+    {
+     "titre": "Réduire les hallucinations",
+     "source": "Anthropic, documentation officielle",
+     "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+     "type": "Documentation"
+    },
+    {
+     "titre": "Towards Understanding Sycophancy in Language Models (complaisance)",
+     "source": "Anthropic, 23 octobre 2023",
+     "url": "https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models",
+     "type": "Article de recherche"
+    },
+    {
+     "titre": "There's More to AI Bias Than Biased Data (biais de l'IA)",
+     "source": "NIST, 16 mars 2022 (anglais)",
+     "url": "https://www.nist.gov/news-events/news/2022/03/theres-more-ai-bias-biased-data-nist-report-highlights",
+     "type": "Article"
+    },
+    {
+     "titre": "Challenging Systematic Prejudices : biais contre les femmes dans les grands modèles de langage",
+     "source": "UNESCO et IRCAI, 2024 (anglais), dépôt de l'UCL",
+     "url": "https://discovery.ucl.ac.uk/10188772/1/388971eng.pdf",
+     "type": "PDF"
+    },
+    {
+     "titre": "Algorithmes et discriminations : le Défenseur des droits, avec la CNIL, appelle à une mobilisation collective",
+     "source": "CNIL, 2 juin 2020",
+     "url": "https://www.cnil.fr/fr/algorithmes-et-discriminations-le-defenseur-des-droits-avec-la-cnil-appelle-une-mobilisation",
+     "type": "Article"
+    },
+    {
+     "titre": "AI Act, article 10 : données et gouvernance des données",
+     "source": "Commission européenne, texte français",
+     "url": "https://ai-act-service-desk.ec.europa.eu/fr/ai-act/article-10",
+     "type": "Texte officiel"
+    },
+    {
+     "titre": "Ethics of AI Bias, cours gratuit (anglais)",
+     "source": "Massachusetts Institute of Technology (MIT), 2023",
+     "url": "https://ocw.mit.edu/courses/res-10-002-ethics-of-ai-bias-spring-2023/pages/video",
+     "type": "Vidéo"
+    }
+   ]
+  }
+ ]
+}
