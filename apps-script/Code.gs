@@ -2,7 +2,9 @@
  * Éthique IA, le club : enregistrement des pseudos, scores, messages et soutiens
  * dans la feuille Google Sheets à laquelle ce script est rattaché.
  *
- * Installation : voir LISEZMOI.md. Après chaque modification de ce fichier,
+ * Installation : voir LISEZMOI.md. Fonctionne rattaché à une feuille (Extensions > Apps Script)
+ * ou seul (script.google.com) : dans ce cas, la feuille « Éthique IA – données du club » est créée dans votre Drive.
+ * Après chaque modification de ce fichier,
  * il faut créer un nouveau déploiement (Déployer > Gérer les déploiements > Modifier > Nouvelle version).
  *
  * Modération : supprimez simplement la ligne d'un message dans l'onglet « messages »,
@@ -18,8 +20,20 @@ const ONGLETS = {
 const LIMITE_TEXTE = 800;
 const DELAI_MESSAGES_S = 20;
 
+/** La feuille de données : celle du script si elle existe, sinon une feuille créée automatiquement dans le Drive. */
+function classeur_() {
+  const actif = SpreadsheetApp.getActiveSpreadsheet();
+  if (actif) return actif;
+  const props = PropertiesService.getScriptProperties();
+  const id = props.getProperty("SHEET_ID");
+  if (id) return SpreadsheetApp.openById(id);
+  const ss = SpreadsheetApp.create("Éthique IA – données du club");
+  props.setProperty("SHEET_ID", ss.getId());
+  return ss;
+}
+
 function onglet_(nom) {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = classeur_();
   let sh = ss.getSheetByName(nom);
   if (!sh) {
     sh = ss.insertSheet(nom);
@@ -151,4 +165,5 @@ function doPost(e) {
 /** À lancer une fois depuis l'éditeur pour créer les onglets. */
 function installer() {
   Object.keys(ONGLETS).forEach(onglet_);
+  Logger.log("Feuille de données : " + classeur_().getUrl());
 }
