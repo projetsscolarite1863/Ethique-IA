@@ -97,7 +97,7 @@ function doPost(e) {
       if (!/^[\p{L}\p{N}_-]{3,20}$/u.test(pseudo)) return json_({ ok: false, erreur: "Pseudo invalide." });
       if (!d.cle || String(d.cle).length < 16) return json_({ ok: false, erreur: "Clé invalide." });
       if (lignes_("joueurs").some(r => String(r.pseudo).toLowerCase() === pseudo.toLowerCase())) return json_({ ok: false, erreur: "Ce pseudo est déjà pris." });
-      const id = Utilities.getUuid().slice(0, 8);
+      const id = "j" + Utilities.getUuid().replace(/-/g, "").slice(0, 8); // préfixe lettre : évite que Sheets lise l'identifiant comme un nombre
       onglet_("joueurs").appendRow([id, pseudo, hash_(d.cle), now]);
       return json_({ ok: true, id });
     }
@@ -130,7 +130,7 @@ function doPost(e) {
       const score = Math.round(Number(d.score));
       if (!/^c\d{2,3}$/.test(cours) || !(score >= 0 && score <= 10)) return json_({ ok: false, erreur: "Score invalide." });
       const rep = String(d.reponses || "").replace(/[^01]/g, "").slice(0, 20);
-      onglet_("scores").appendRow([now, j.id, cours, score, rep]);
+      onglet_("scores").appendRow([now, j.id, cours, score, "'" + rep]); // apostrophe : garde les 0 en tête
       return json_({ ok: true });
     }
 
@@ -140,7 +140,7 @@ function doPost(e) {
       if (!texte || !/^(c\d{2,3}|idees)$/.test(lieu)) return json_({ ok: false, erreur: "Message invalide." });
       const recents = lignes_("messages").filter(r => String(r.joueur) === String(j.id) && now - new Date(r.date) < DELAI_MESSAGES_S * 1000);
       if (recents.length) return json_({ ok: false, erreur: "Patientez quelques secondes avant de publier à nouveau." });
-      const id = Utilities.getUuid().slice(0, 10);
+      const id = "m" + Utilities.getUuid().replace(/-/g, "").slice(0, 10);
       onglet_("messages").appendRow([id, now, j.id, lieu, String(d.rep || "").slice(0, 12), "'" + texte]);
       return json_({ ok: true, id });
     }
