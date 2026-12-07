@@ -281,7 +281,15 @@ function renderFil(lieu) {
   box.querySelectorAll("[data-rep]").forEach(b => b.onclick = () => { S.repondA = b.dataset.rep; const m = all.find(x => x.id === b.dataset.rep); $("#repInfo").textContent = "Réponse à " + pseudo(m && m.j) + " :"; $("#annRep").classList.remove("hide"); $("#txt").focus(); });
   box.querySelectorAll("[data-sout]").forEach(b => b.onclick = async () => {
     if (!inscrit()) { toast("Inscrivez-vous pour soutenir une idée"); return; }
-    try { await envoyer("soutien", {idee: b.dataset.sout}); await charger(); renderFil(lieu); } catch (e) { toast(e.message); }
+    if (b.disabled) return;
+    const idee = b.dataset.sout, avant = S.soutiensL.slice(), retire = jeSoutiens(idee);
+    // Affichage immédiat, sans attendre le serveur (quelques secondes)
+    S.soutiensL = retire ? S.soutiensL.filter(s => !(s.j === ME.id && s.idee === idee)) : S.soutiensL.concat([{j: ME.id, idee}]);
+    renderFil(lieu);
+    const nb = box.querySelector(`[data-sout="${CSS.escape(idee)}"]`); if (nb) { nb.disabled = true; nb.textContent += " · envoi…"; }
+    try { await envoyer("soutien", {idee}); toast(retire ? "Soutien retiré" : "Soutien enregistré"); await charger(); }
+    catch (e) { S.soutiensL = avant; toast(e.message); }
+    renderFil(lieu);
   });
 }
 
