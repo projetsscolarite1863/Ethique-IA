@@ -95,6 +95,67 @@ textarea{min-height:84px;resize:vertical}
 .empty{color:var(--mut);font-style:italic;padding:8px 0}
 .hide{display:none!important}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:9;max-width:90vw}
+/* --- Accueil motivant (A) --- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--pan);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-weight:800;font-size:15px}
+.chip svg{width:18px;height:18px}
+.chip.feu{color:light-dark(#b5410f,#ffa36b)}.chip.pts{color:var(--ok)}
+.obj{display:flex;gap:16px;align-items:center}
+.obj .anneau{width:88px;height:88px;flex:none;color:var(--bg)}
+.obj h2{color:var(--bg);font-size:20px;margin:4px 0 6px}
+.obj-l{list-style:none;margin:0;padding:0;font-size:14px}
+.obj-l li{padding-left:22px;position:relative;color:color-mix(in srgb,var(--bg) 75%,transparent)}
+.obj-l li::before{content:"";position:absolute;left:2px;top:5px;width:11px;height:11px;border-radius:50%;border:2px solid currentColor}
+.obj-l li.on{color:var(--bg);text-decoration:line-through;text-decoration-color:#ff7a5e}
+.obj-l li.on::before{background:#ff7a5e;border-color:#ff7a5e}
+.note-h{font-size:13px;margin:6px 0 0;color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.defi{border:2px solid var(--acc)}
+.defi-h{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--acc2)}
+.defi-h a{text-transform:none;letter-spacing:0;font-weight:600}
+.defi-fait{font-weight:700;color:var(--ok);margin-bottom:8px}
+.btn.large{display:flex;width:100%;min-height:54px;font-size:17px;text-align:center}
+.parcours{list-style:none;margin:0 0 12px;padding:0;position:relative}
+.parcours::before{content:"";position:absolute;left:27px;top:20px;bottom:20px;width:4px;border-radius:2px;background:var(--line)}
+.parcours li>a,.parcours li.lock{display:flex;align-items:center;gap:14px;padding:6px 0;text-decoration:none;color:inherit;position:relative}
+.pt{width:58px;height:58px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.pt svg{width:26px;height:26px}
+.pt.ok{background:var(--ok)}.pt.cur{background:var(--acc);color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 30%,transparent)}
+.pt.todo{background:var(--pan);border:3px solid var(--acc);color:var(--acc2)}
+.pt.lk{background:var(--soft);border:2px dashed var(--mut);color:var(--mut)}
+.pc b{display:block;line-height:1.25}.pc small{color:var(--mut);font-size:14px;display:flex;align-items:center;gap:6px}
+.acc{color:var(--acc2)}.lock .pc b{color:var(--mut)}
+.ets{display:inline-flex;gap:2px}.et{width:16px;height:16px;fill:var(--line)}.et.on{fill:#e0a020}
+/* --- QCM façon jeu (B) --- */
+.jeu{background:#171513;color:#f0ece6;border-radius:18px;padding:16px;margin:0 0 16px}
+.jeu-h{display:flex;align-items:center;gap:12px}
+.jeu .x{width:44px;height:44px;flex:none;border:0;background:none;color:#f0ece6;font-size:20px;cursor:pointer}
+.prog{flex:1;height:12px;background:#3a3531;border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:#ff7a5e;border-radius:6px;transition:width .3s}
+.jeu-m{margin:10px 0 4px}
+.combo{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:5px 12px;background:#2b2723;color:#a8a097}
+.combo.on{background:#3a2a12;color:#ffc46b}
+.jeu .q{font-size:clamp(20px,5vw,26px);font-weight:800;line-height:1.25;margin:10px 0 16px}
+.tuiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tuile{min-height:128px;border:0;border-radius:16px;padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:8px;color:#fff;font:700 15px/1.3 "Schibsted Grotesk",sans-serif;cursor:pointer;transition:transform .12s,opacity .2s}
+.tuile:hover:not(:disabled){transform:translateY(-2px)}
+.tuile .f{font-size:22px;line-height:1}
+.tuile.t0{background:#c8371e}.tuile.t1{background:#1f5fa8}.tuile.t2{background:#8a5700}.tuile.t3{background:#1d6b3a}
+.tuile.good{box-shadow:0 0 0 4px #6fd39a;opacity:1}.tuile.bad{opacity:.9;outline:3px dashed #fff;outline-offset:-6px}.tuile.fade{opacity:.35}
+.tuile:disabled{cursor:default}
+.tuiles.petit .tuile{min-height:92px;font-size:14px}
+.verdict{margin-top:14px;border-radius:16px;padding:16px;color:#141210}
+.verdict.ok{background:#bfe8cc}.verdict.ko{background:#ffd3c8}
+.verdict b{font-size:18px;display:block}.verdict p{margin:6px 0 12px}
+.defi .verdict{margin-top:12px}
+.jeu.fin{text-align:center;background:var(--acc);color:#fff}
+.jeu.fin .k{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:#ffd3c8;font-weight:700}
+.ets.grand{justify-content:center;gap:8px;margin:8px 0}.ets.grand .et{width:52px;height:52px;fill:#9e2914}.ets.grand .et.on{fill:#ffc46b}
+.score{font-size:64px;font-weight:800;line-height:1}
+.msgfin{margin:8px auto 12px;font-weight:700;font-size:17px;color:#fff}
+.grille{display:flex;justify-content:center;gap:4px;margin:0 0 12px}.grille i{width:20px;height:20px;border-radius:4px;background:#bfe8cc}.grille i.r{background:#141210}
+.jeu.fin .sv{color:#ffe1d9;font-size:14px}.jeu.fin .sv a{color:#fff}
+.jeu.fin .row{justify-content:center}.jeu.fin .btn.red{background:#fff;color:var(--acc);border-color:#fff}.btn.alt.clair{border-color:#fff;color:#fff}
+@media(max-width:380px){.tuile{min-height:112px;font-size:14px}}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .35s ease-out}@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}}
 @media(max-width:600px){table{font-size:14px}.hero svg.pin{width:120px;height:120px}}
 </style>

@@ -165,25 +165,101 @@ function carteCours(c) {
   const done = r ? `<span class="tag ok">QCM : ${r.meilleur}/10</span>` : `<span class="tag new">QCM à faire</span>`;
   return `<a class="card" href="#cours-${esc(c.id)}"><span class="num">Cours ${esc(c.numero)}</span> · <span class="note">${c.publieLe ? "publié le " + esc(fmtDate(c.publieLe)) : ""}</span><h3>${esc(c.titre)}</h3><p class="note">${esc(c.sousTitre || "")}</p>${done}</a>`;
 }
+/* ---------- Motivation : série, objectif, défi du jour ---------- */
+const DEFI_KEY = "ethia-defis";
+function defisLocaux() { try { return JSON.parse(localStorage.getItem(DEFI_KEY) || "{}"); } catch (e) { return {}; } }
+function hashJour(ymd) { let h = 0; for (const ch of ymd) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; }
+function defiDuJour() { // même question pour tout le monde le même jour
+  const all = []; for (const c of cours()) (c.qcm || []).forEach((q, i) => all.push({c, q, i}));
+  if (!all.length) return null;
+  const j = parisYMD(Date.now()); return Object.assign({jour: j}, all[hashJour(j) % all.length]);
+}
+function joursActifs() {
+  const set = new Set(Object.keys(defisLocaux()));
+  if (inscrit()) { for (const x of S.scores) if (x.j === ME.id) set.add(parisYMD(x.t)); for (const m of S.messages) if (m.j === ME.id) set.add(parisYMD(m.t)); }
+  return set;
+}
+function serieJours() {
+  const set = joursActifs(); let n = 0; const d = new Date(parisYMD(Date.now()) + "T12:00:00Z");
+  if (!set.has(d.toISOString().slice(0, 10))) d.setUTCDate(d.getUTCDate() - 1); // la série tient jusqu'à ce soir
+  while (set.has(d.toISOString().slice(0, 10))) { n++; d.setUTCDate(d.getUTCDate() - 1); }
+  return n;
+}
+function objectifSemaine() {
+  const sem = semaine(Date.now()), c = coursSemaine();
+  const qcm = !!(inscrit() && c && S.scores.some(x => x.j === ME.id && x.c === c.id && semaine(x.t) === sem));
+  const defi = Object.keys(defisLocaux()).some(j => semaine(j + "T12:00:00Z") === sem);
+  const debat = !!(inscrit() && S.messages.some(m => m.j === ME.id && semaine(m.t) === sem));
+  return [[qcm, "Faire le QCM du cours de la semaine"], [defi, "Relever un défi du jour"], [debat, "Poser une question ou donner son avis"]];
+}
+const etoiles = sc => sc >= 10 ? 3 : sc >= 8 ? 2 : sc >= 5 ? 1 : 0;
+const ETOILE = on => `<svg viewBox="0 0 24 24" class="et${on ? " on" : ""}" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg>`;
+const ICO_FEU = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5 1-2 1-5 0-9z"/></svg>`;
+const ICO_ETOILE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5 2 7.5-6.5-4.5-6.5 4.5 2-7.5L2 9h7z"/></svg>`;
+const ICO_OK = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>`;
+const ICO_CADENAS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+const FORMES = ["▲", "◆", "●", "■"];
+function melange(n, graine) { // ordre d'affichage des réponses : la bonne n'est jamais toujours au même endroit
+  const o = [...Array(n).keys()]; let h = graine === undefined ? Math.random() * 4294967296 >>> 0 : graine;
+  for (let i = n - 1; i > 0; i--) { h = (h * 1103515245 + 12345) >>> 0; const j = h % (i + 1); [o[i], o[j]] = [o[j], o[i]]; }
+  return o;
+}
+
+function blocDefi() {
+  const d = defiDuJour(); if (!d) return "";
+  const fait = defisLocaux()[d.jour];
+  const corps = fait
+    ? `<div class="defi-fait">${fait.ok ? "Défi réussi aujourd'hui." : "Défi relevé aujourd'hui."} Revenez demain pour une nouvelle question.</div><div class="expl">${esc(d.q.e)}</div>`
+    : `<div class="tuiles petit">${melange(d.q.c.length, hashJour(d.jour)).map((k, pos) => `<button class="tuile t${pos}" data-dk="${k}"><span class="f" aria-hidden="true">${FORMES[pos]}</span><span>${esc(d.q.c[k])}</span></button>`).join("")}</div><div id="defiEx"></div>`;
+  return `<section class="pan defi" id="defi"><div class="defi-h"><span>Défi du jour · 1 question</span><a href="#cours-${esc(d.c.id)}">Cours ${esc(d.c.numero)}</a></div><div class="q">${esc(d.q.q)}</div>${corps}</section>`;
+}
+function bindDefi() {
+  const d = defiDuJour(); if (!d) return;
+  document.querySelectorAll("[data-dk]").forEach(b => b.onclick = () => {
+    const k = +b.dataset.dk, ok = k === d.q.b;
+    document.querySelectorAll("[data-dk]").forEach(x => { x.disabled = true; const kk = +x.dataset.dk; x.classList.add(kk === d.q.b ? "good" : kk === k ? "bad" : "fade"); });
+    const all = defisLocaux(); all[d.jour] = {ok, c: d.c.id, i: d.i}; try { localStorage.setItem(DEFI_KEY, JSON.stringify(all)); } catch (e) {}
+    $("#defiEx").innerHTML = `<div class="verdict ${ok ? "ok" : "ko"}"><b>${ok ? "Bravo !" : "Pas tout à fait."}</b> ${esc(d.q.e)}</div>`;
+    const ser = $("#chipSerie"); if (ser) ser.lastChild.textContent = " " + serieJours() + " j";
+    toast(ok ? "Défi réussi : votre série continue" : "Défi relevé : votre série continue");
+  });
+}
+function parcours() {
+  const r = inscrit() ? resultats(ME.id) : {}, cs = cours(), cur = coursSemaine();
+  const futur = S.cours.filter(c => !publie(c)).sort((a, b) => Date.parse(a.publieLe) - Date.parse(b.publieLe))[0];
+  const li = cs.map(c => {
+    const x = r[c.id], est = c === cur;
+    const pastille = x ? `<span class="pt ok">${ICO_OK}</span>` : `<span class="pt ${est ? "cur" : "todo"}">${esc(c.numero)}</span>`;
+    const sous = x ? `${x.meilleur}/10 <span class="ets">${[1, 2, 3].map(k => ETOILE(etoiles(x.meilleur) >= k)).join("")}</span>` : est ? `<b class="acc">Cours de la semaine · à faire</b>` : "QCM à faire";
+    return `<li><a href="#cours-${esc(c.id)}">${pastille}<span class="pc"><b>${esc(c.numero)} · ${esc(c.titre)}</b><small>${sous}</small></span></a></li>`;
+  });
+  if (futur) li.push(`<li class="lock"><span class="pt lk">${ICO_CADENAS}</span><span class="pc"><b>${esc(futur.numero)} · ${esc(futur.titre)}</b><small>${esc(fmtDate(futur.publieLe))} à 8 h</small></span></li>`);
+  return `<ol class="parcours">${li.join("")}</ol>`;
+}
 function vAccueil() {
   const c = coursSemaine(), sem = classement("semaine"), an = classement("annee");
-  const rS = inscrit() ? sem.findIndex(x => x.id === ME.id) + 1 : 0, rA = inscrit() ? an.findIndex(x => x.id === ME.id) + 1 : 0;
-  const pts = inscrit() ? an.find(x => x.id === ME.id) : null;
-  const cs = cours();
+  const rS = inscrit() ? sem.findIndex(x => x.id === ME.id) + 1 : 0;
+  const pts = inscrit() ? (an.find(x => x.id === ME.id) || {pts: 0}).pts : 0;
+  const cs = cours(), obj = objectifSemaine(), fait = obj.filter(o => o[0]).length;
   const derniers = messages().filter(m => m.lieu !== "idees").slice(-4).reverse();
+  const reste = obj.find(o => !o[0]);
+  const C = 2 * Math.PI * 15, arc = (fait / 3) * C;
   view.innerHTML = bandeau() + `<div class="grid two"><div>
-  <section class="pan hero pop"><svg class="pin" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="#c8371e"/><circle cx="50" cy="50" r="26" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 6"/><circle cx="42" cy="42" r="8" fill="#fff" opacity=".35"/></svg>
-    <span class="k">Cette semaine</span><h1>${c ? esc(c.titre) : "Chargement des cours…"}</h1><p>${c ? esc(c.sousTitre || "") : ""}</p>
-    <div class="row">${c ? `<a class="btn" href="#cours-${esc(c.id)}">Ouvrir le cours</a>` : ""}<a class="btn alt" href="#classement">Classement</a></div>
-    <div class="stats"><div class="stat"><b>${rS ? "n° " + rS : "–"}</b><span>rang de la semaine</span></div><div class="stat"><b>${rA ? "n° " + rA : "–"}</b><span>rang de l'année</span></div><div class="stat"><b>${pts ? pts.pts : 0}</b><span>points</span></div></div>
-  </section>
-  <h2>Tous les cours</h2>${cs.map(carteCours).join("")}
-  <p class="note">Un nouveau cours et son QCM (questionnaire à choix multiples) arrivent chaque lundi à 8 h. Le classement de la semaine repart alors de zéro.</p>
+  <div class="chips"><span class="chip feu" id="chipSerie" title="Jours d'affilée avec au moins une activité">${ICO_FEU} ${serieJours()} j</span><span class="chip pts" title="Points de l'année">${ICO_ETOILE} ${pts}</span>${rS ? `<span class="chip">n° ${rS} cette semaine</span>` : ""}</div>
+  <section class="pan hero pop obj"><svg class="anneau" viewBox="0 0 36 36" role="img" aria-label="Objectif de la semaine : ${fait} sur 3"><circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="#ff7a5e" stroke-width="4" stroke-linecap="round" stroke-dasharray="${arc.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 18 18)"/><text x="18" y="21.5" text-anchor="middle" font-size="10" font-weight="800" fill="currentColor">${fait}/3</text></svg>
+    <div><span class="k">Objectif de la semaine</span><h2>${fait === 3 ? "Objectif atteint, bravo !" : esc(reste[1])}</h2>
+    <ul class="obj-l">${obj.map(o => `<li class="${o[0] ? "on" : ""}">${esc(o[1])}</li>`).join("")}</ul>
+    <p class="note-h">Le classement de la semaine repart à zéro lundi à 8 h.</p></div></section>
+  ${blocDefi()}
+  ${c ? `<a class="btn red large" href="#cours-${esc(c.id)}">Cours de la semaine : ${esc(c.titre)}</a>` : ""}
+  <h2 style="margin-top:18px">Votre parcours</h2>${parcours()}
+  <p class="note">Un nouveau cours et son QCM (questionnaire à choix multiples) arrivent chaque lundi à 8 h. La série compte les jours d'affilée où vous faites un QCM, un défi ou un message.</p>
   </div><div>
   <section class="pan"><h2>Podium de la semaine</h2>${podium(sem)}<a href="#classement">Voir tous les classements</a></section>
   <section class="pan"><h2>Derniers échanges</h2>${derniers.length ? derniers.map(m => `<div class="msg"><div class="h"><b>${esc(pseudo(m.j))}</b> dans <a href="#cours-${esc(m.lieu)}">cours ${esc((cs.find(x => x.id === m.lieu) || {}).numero || "")}</a> · ${esc(fmtDH(m.t))}</div><div class="t">${esc(String(m.texte).slice(0, 160))}</div></div>`).join("") : `<p class="empty">Aucun message pour l'instant. Lancez le débat depuis un cours.</p>`}</section>
   <section class="pan"><h2>Inviter le groupe</h2><p>Copiez ce message et collez-le dans votre groupe WhatsApp.</p><textarea id="inv" readonly rows="3"></textarea><div class="row" style="margin-top:8px"><button class="btn red" id="cp">Copier le message</button></div><p class="note" id="cpN"></p></section>
   </div></div>`;
+  bindDefi();
   const url = (window.ETHIA_LIEN || location.href.split("#")[0]);
   const txt = "Rejoignez le club Éthique IA : cours, QCM, classement et débats. Ouvrez ce lien et choisissez un pseudo : " + url;
   $("#inv").value = txt;
@@ -216,27 +292,45 @@ function vCours(id) {
 }
 
 /* ---------- QCM ---------- */
-function demarrer(c) { S.quiz = {c, i: 0, rep: [], fini: false}; drawQuiz(); $("#quiz").scrollIntoView({behavior: "smooth"}); }
+function demarrer(c) {
+  const avant = inscrit() && resultats(ME.id)[c.id];
+  S.quiz = {c, i: 0, rep: [], fini: false, serie: 0, record: avant ? avant.meilleur : -1, ordres: c.qcm.map(q => melange(q.c.length))};
+  drawQuiz(); $("#quiz").scrollIntoView({behavior: "smooth"});
+}
 function drawQuiz() {
   const Q = S.quiz, box = $("#quiz"); if (!Q || !box) return;
+  const n = Q.c.qcm.length;
   if (Q.fini) {
-    const sc = Q.rep.filter(Boolean).length;
-    box.innerHTML = `<section class="pan pop"><h2>Score : ${sc}/10</h2><p>${sc === 10 ? "Sans faute, bravo !" : sc >= 7 ? "Très bon résultat." : sc >= 5 ? "C'est un bon début : relisez les points à retenir." : "Relisez le résumé et retentez : votre meilleur score compte pour le classement."}</p><p class="note" id="sv">${inscrit() ? "Enregistrement…" : `<a href="#inscription">Inscrivez-vous</a> pour que vos prochains scores comptent au classement.`}</p><div class="row"><button class="btn" id="again">Recommencer</button><a class="btn alt" href="#classement">Voir le classement</a></div></section>`;
+    const sc = Q.rep.filter(Boolean).length, e = etoiles(sc), rec = Q.record >= 0 && sc > Q.record;
+    const msg = sc === 10 ? "Sans faute, bravo !" : rec ? "Nouveau record personnel !" : sc >= 7 ? "Très bon résultat." : sc >= 5 ? "C'est un bon début : relisez les points à retenir." : "Relisez le résumé et retentez : votre meilleur score compte pour le classement.";
+    box.innerHTML = `<section class="jeu fin pop"><div class="k">Cours ${esc(Q.c.numero)} terminé</div><div class="ets grand">${[1, 2, 3].map(k => ETOILE(e >= k)).join("")}</div><div class="score">${sc}/10</div><p class="msgfin">${msg}</p>
+    <div class="grille" aria-label="Vos réponses : vert = juste, rouge = faux">${Q.rep.map(x => `<i class="${x ? "v" : "r"}"></i>`).join("")}</div>
+    <p class="sv" id="sv">${inscrit() ? "Enregistrement…" : `<a href="#inscription">Inscrivez-vous</a> pour que vos prochains scores comptent au classement.`}</p>
+    <div class="row"><button class="btn red" id="again">Rejouer</button><a class="btn alt clair" href="#classement">Voir le classement</a></div></section>`;
     $("#again").onclick = () => demarrer(Q.c); return;
   }
-  const q = Q.c.qcm[Q.i];
-  box.innerHTML = `<section class="pan pop"><div class="note">Question ${Q.i + 1} sur ${Q.c.qcm.length}</div><div class="bar"><i style="width:${Math.round(Q.i / Q.c.qcm.length * 100)}%"></i></div>
-  <div class="q">${esc(q.q)}</div>${q.c.map((t, k) => `<button class="ch" data-k="${k}">${esc(t)}</button>`).join("")}<div id="ex"></div></section>`;
-  box.querySelectorAll(".ch").forEach(b => b.onclick = () => repondre(+b.dataset.k));
+  const q = Q.c.qcm[Q.i], rep = Q.rep.length > Q.i;
+  box.innerHTML = `<section class="jeu pop">
+  <div class="jeu-h"><button class="x" id="qx" aria-label="Quitter le QCM">✕</button><div class="prog"><i style="width:${Math.round((Q.i + (rep ? 1 : 0)) / n * 100)}%"></i></div><b>${Q.i + 1}/${n}</b></div>
+  <div class="jeu-m"><span class="combo${Q.serie >= 2 ? " on" : ""}">${Q.serie >= 2 ? "Série de " + Q.serie + " bonnes réponses" : "Cours " + esc(Q.c.numero)}</span></div>
+  <div class="q">${esc(q.q)}</div>
+  <div class="tuiles">${Q.ordres[Q.i].map((k, pos) => `<button class="tuile t${pos}" data-k="${k}"><span class="f" aria-hidden="true">${FORMES[pos]}</span><span>${esc(q.c[k])}</span></button>`).join("")}</div>
+  <div id="ex"></div></section>`;
+  box.querySelectorAll(".tuile").forEach(b => b.onclick = () => repondre(+b.dataset.k));
+  $("#qx").onclick = () => { S.quiz = null; box.innerHTML = ""; };
 }
 function repondre(k) {
   const Q = S.quiz, q = Q.c.qcm[Q.i];
   if (Q.rep.length > Q.i) return;
-  const ok = k === q.b; Q.rep.push(ok);
-  $("#quiz").querySelectorAll(".ch").forEach(b => { b.disabled = true; const kk = +b.dataset.k; if (kk === q.b) b.classList.add("good"); else if (kk === k) b.classList.add("bad"); });
-  $("#ex").innerHTML = `<div class="expl"><b>${ok ? "Bonne réponse." : "Pas tout à fait."}</b> ${esc(q.e)}</div><button class="btn red" id="nx">${Q.i + 1 < Q.c.qcm.length ? "Question suivante" : "Voir mon score"}</button>`;
-  $("#nx").focus();
-  $("#nx").onclick = () => { Q.i++; if (Q.i >= Q.c.qcm.length) { Q.fini = true; drawQuiz(); sauver(Q); } else drawQuiz(); };
+  const ok = k === q.b; Q.rep.push(ok); Q.serie = ok ? Q.serie + 1 : 0;
+  const box = $("#quiz");
+  box.querySelectorAll(".tuile").forEach(b => { b.disabled = true; const kk = +b.dataset.k; b.classList.add(kk === q.b ? "good" : kk === k ? "bad" : "fade"); });
+  box.querySelector(".prog i").style.width = Math.round((Q.i + 1) / Q.c.qcm.length * 100) + "%";
+  const c = box.querySelector(".combo"); if (Q.serie >= 2) { c.textContent = "Série de " + Q.serie + " bonnes réponses"; c.classList.add("on"); }
+  $("#ex").innerHTML = `<div class="verdict ${ok ? "ok" : "ko"}"><b>${ok ? (Q.serie >= 3 ? "Bravo, série de " + Q.serie + " !" : "Bonne réponse !") : "Pas tout à fait. La bonne réponse est entourée."}</b><p>${esc(q.e)}</p><button class="btn" id="nx">${Q.i + 1 < Q.c.qcm.length ? "Question suivante" : "Voir mon score"}</button></div>`;
+  $("#nx").focus({preventScroll: true});
+  $("#ex").scrollIntoView({behavior: "smooth", block: "nearest"});
+  $("#nx").onclick = () => { Q.i++; if (Q.i >= Q.c.qcm.length) { Q.fini = true; drawQuiz(); sauver(Q); } else drawQuiz(); $("#quiz").scrollIntoView({behavior: "smooth", block: "start"}); };
 }
 async function sauver(Q) {
   if (!inscrit()) return;
