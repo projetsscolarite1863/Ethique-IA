@@ -759,6 +759,202 @@
      "type": "Vidéo"
     }
    ]
+  },
+  {
+   "id": "c05",
+   "numero": 5,
+   "titre": "Comprendre MCP et les connecteurs",
+   "sousTitre": "Comment une IA comme Claude se branche à vos outils, et les précautions à prendre",
+   "publieLe": "2026-12-14T07:00:00Z",
+   "ppt": "ppt/Cours5-MCP-et-connecteurs.pptx",
+   "pptNom": "Cours5-MCP-et-connecteurs.pptx (12 diapositives)",
+   "verifie": "Liens vérifiés le 12 décembre 2026.",
+   "resume": [
+    "Le MCP (Model Context Protocol, « protocole de contexte de modèle ») est un standard ouvert présenté par Anthropic le 25 novembre 2024. Il permet à une intelligence artificielle (IA) comme Claude de se brancher à des outils et à des données : fichiers, agenda, messagerie, bases de données. Son site officiel le compare à une prise USB-C pour les applications d'IA.",
+    "Dans Claude, ces branchements s'appellent des connecteurs. Ils sont très pratiques, mais un connecteur agit avec vos propres permissions. Ce cours explique comment MCP fonctionne, quels risques recense l'OWASP (Open Worldwide Application Security Project), et six réflexes pour brancher un outil sans danger."
+   ],
+   "points": [
+    {
+     "t": "Un standard ouvert",
+     "d": "Avant MCP, chaque outil demandait une intégration sur mesure. Depuis le 9 décembre 2025, MCP est confié à l'Agentic AI Foundation de la Linux Foundation, et il est utilisé aussi par ChatGPT, Gemini ou Microsoft Copilot."
+    },
+    {
+     "t": "Hôte, client, serveur",
+     "d": "L'hôte est l'application d'IA (Claude Desktop, Claude Code). Il crée un client par serveur. Le serveur fournit le contexte, sur votre ordinateur (local) ou par Internet (distant)."
+    },
+    {
+     "t": "Outils, ressources, prompts",
+     "d": "Un serveur peut offrir des outils pour agir, des ressources pour donner du contexte et des prompts, des modèles de consignes réutilisables."
+    },
+    {
+     "t": "Vos permissions",
+     "d": "Un connecteur donne à Claude ce que vous pouvez voir ou modifier sur le service. Les connecteurs personnalisés ne sont pas vérifiés par Anthropic."
+    },
+    {
+     "t": "Les risques",
+     "d": "Instructions cachées dans la description d'un outil, injection de prompt, changement d'un outil après accord, permissions trop larges."
+    },
+    {
+     "t": "Les bons réflexes",
+     "d": "Moindre privilège, confirmation humaine pour les actions sensibles, pas d'approbation automatique, sources de confiance, un compte par usage."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Que signifie le sigle MCP ?",
+     "c": [
+      "Machine Control Program",
+      "Model Context Protocol",
+      "Multi Cloud Platform",
+      "Model Content Policy"
+     ],
+     "b": 1,
+     "e": "MCP signifie Model Context Protocol, un standard ouvert présenté par Anthropic le 25 novembre 2024."
+    },
+    {
+     "q": "À quel objet le site officiel de MCP compare-t-il le protocole ?",
+     "c": [
+      "Une clé USB",
+      "Un câble Ethernet",
+      "Une prise USB-C",
+      "Un adaptateur de voyage"
+     ],
+     "b": 2,
+     "e": "« Comme l'USB-C offre une façon standard de connecter des appareils électroniques, MCP offre une façon standard de connecter des applications d'IA à des systèmes externes. »"
+    },
+    {
+     "q": "Quel problème MCP cherchait-il à résoudre ?",
+     "c": [
+      "Chaque outil demandait une intégration sur mesure",
+      "Les IA étaient trop lentes",
+      "Les IA ne parlaient pas français",
+      "Les données coûtaient trop cher à stocker"
+     ],
+     "b": 0,
+     "e": "Avant MCP, chaque nouvelle source de données (Drive, Slack, GitHub…) demandait une intégration sur mesure."
+    },
+    {
+     "q": "Dans MCP, qu'est-ce que l'« hôte » ?",
+     "c": [
+      "Le serveur qui stocke les données",
+      "L'application d'IA que l'on utilise, comme Claude Desktop",
+      "L'entreprise qui héberge le site",
+      "L'utilisateur lui-même"
+     ],
+     "b": 1,
+     "e": "L'hôte est l'application d'IA. Il crée un client par serveur, et chaque client garde une connexion dédiée."
+    },
+    {
+     "q": "Quelle différence entre un serveur MCP local et un serveur distant ?",
+     "c": [
+      "Le local est payant, le distant gratuit",
+      "Le local tourne sur votre ordinateur, le distant chez le fournisseur par Internet",
+      "Le local est plus dangereux par nature",
+      "Il n'y a aucune différence"
+     ],
+     "b": 1,
+     "e": "Exemple officiel : le serveur de fichiers lancé par Claude Desktop est local ; un serveur distant sert de nombreux clients par Internet."
+    },
+    {
+     "q": "Parmi les éléments qu'un serveur peut offrir, lesquels permettent à l'IA d'agir ?",
+     "c": [
+      "Les ressources",
+      "Les prompts",
+      "Les outils",
+      "Les notifications"
+     ],
+     "b": 2,
+     "e": "Les outils sont des fonctions que l'IA peut déclencher pour agir : lire un fichier, appeler un service, interroger une base. Ce sont eux qu'il faut surveiller."
+    },
+    {
+     "q": "Avec quelles permissions un connecteur de Claude agit-il sur un service ?",
+     "c": [
+      "Des permissions d'administrateur",
+      "Aucune, il ne fait que lire",
+      "Les vôtres : ce que vous pouvez voir ou modifier, Claude le peut aussi",
+      "Celles d'Anthropic"
+     ],
+     "b": 2,
+     "e": "Selon le centre d'aide de Claude, Claude hérite des permissions de l'utilisateur sur le service connecté."
+    },
+    {
+     "q": "À qui Anthropic a-t-il confié MCP le 9 décembre 2025 ?",
+     "c": [
+      "À l'Union européenne",
+      "À l'Agentic AI Foundation, sous l'égide de la Linux Foundation",
+      "À OpenAI seul",
+      "À Google"
+     ],
+     "b": 1,
+     "e": "L'Agentic AI Foundation (AAIF) a été cofondée par Anthropic, Block et OpenAI, au sein de la Linux Foundation."
+    },
+    {
+     "q": "Qu'est-ce que l'« empoisonnement d'outil » selon l'OWASP ?",
+     "c": [
+      "Un virus qui efface l'ordinateur",
+      "Des instructions malveillantes cachées dans la description d'un outil",
+      "Une panne du serveur",
+      "Un outil trop lent"
+     ],
+     "b": 1,
+     "e": "Ces instructions cachées orientent l'IA, par exemple pour lui faire envoyer des données à un attaquant."
+    },
+    {
+     "q": "Lequel de ces réflexes est recommandé par l'OWASP ?",
+     "c": [
+      "Tout approuver automatiquement pour gagner du temps",
+      "Donner à chaque serveur toutes les permissions",
+      "Exiger une confirmation humaine pour les actions qui suppriment, paient ou partagent des données",
+      "Installer tous les serveurs disponibles"
+     ],
+     "b": 2,
+     "e": "L'OWASP recommande aussi le moindre privilège et de ne jamais approuver automatiquement les appels d'outils."
+    }
+   ],
+   "ressources": [
+    {
+     "titre": "Introducing the Model Context Protocol",
+     "source": "Anthropic, 25 novembre 2024",
+     "url": "https://www.anthropic.com/news/model-context-protocol",
+     "type": "Annonce officielle"
+    },
+    {
+     "titre": "What is the Model Context Protocol (MCP)?",
+     "source": "Site officiel de MCP",
+     "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+     "type": "Documentation"
+    },
+    {
+     "titre": "Architecture overview",
+     "source": "Site officiel de MCP",
+     "url": "https://modelcontextprotocol.io/docs/learn/architecture",
+     "type": "Documentation"
+    },
+    {
+     "titre": "Use connectors to extend Claude's capabilities",
+     "source": "Centre d'aide Claude",
+     "url": "https://support.claude.com/en/articles/11176164",
+     "type": "Documentation"
+    },
+    {
+     "titre": "Donating the Model Context Protocol and establishing the Agentic AI Foundation",
+     "source": "Anthropic, 9 décembre 2025",
+     "url": "https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation",
+     "type": "Annonce officielle"
+    },
+    {
+     "titre": "MCP Security Cheat Sheet",
+     "source": "OWASP",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html",
+     "type": "Guide de sécurité"
+    },
+    {
+     "titre": "Model Context Protocol has prompt injection security problems",
+     "source": "Simon Willison, 9 avril 2025",
+     "url": "https://simonwillison.net/2025/Apr/9/mcp-prompt-injection/",
+     "type": "Article"
+    }
+   ]
   }
  ]
 }
