@@ -955,6 +955,184 @@
      "type": "Article"
     }
    ]
+  },
+  {
+   "id": "c06",
+   "numero": 6,
+   "titre": "Mémoire, incognito et confidentialité",
+   "sousTitre": "Ce que Claude retient de vous, ce qu'il oublie, et comment garder la main sur vos données",
+   "publieLe": "2026-12-21T07:00:00Z",
+   "ppt": "ppt/Cours6-Memoire-incognito-confidentialite.pptx",
+   "pptNom": "Cours6-Memoire-incognito-confidentialite.pptx (11 diapositives)",
+   "verifie": "Liens vérifiés le 19 décembre 2026.",
+   "resume": [
+    "Claude peut garder des informations d'une conversation à l'autre grâce à sa mémoire, activée par défaut sur les offres individuelles. Chaque projet a sa propre mémoire, et Claude n'utilise jamais celle de vos autres projets. On peut voir, corriger, mettre en pause ou réinitialiser cette mémoire dans les réglages.",
+    "La conversation incognito n'apparaît pas dans l'historique, n'utilise pas la mémoire et ne sert jamais à l'entraînement, mais elle est conservée 30 jours. Le cours présente aussi le choix d'entraînement introduit par Anthropic en août 2025 et les six conseils de la CNIL (Commission nationale de l'informatique et des libertés) pour utiliser une intelligence artificielle (IA) générative."
+   ],
+   "points": [
+    {
+     "t": "Une mémoire par sujets",
+     "d": "Claude enregistre des sujets pendant la discussion. La mémoire est activée par défaut sur Free, Pro, Max et Ultra ; en Team et Enterprise, les responsables décident."
+    },
+    {
+     "t": "Des projets séparés",
+     "d": "Dans un projet, Claude utilise la mémoire du projet et votre mémoire générale, jamais celle des autres projets."
+    },
+    {
+     "t": "Garder la main",
+     "d": "Dans les réglages, on peut parcourir et supprimer les sujets, mettre la mémoire en pause, la réinitialiser et couper la recherche dans les anciennes conversations."
+    },
+    {
+     "t": "L'incognito",
+     "d": "Ni historique, ni mémoire, ni entraînement. Mais 30 jours de conservation par défaut, et pas de conversation incognito dans un projet."
+    },
+    {
+     "t": "L'entraînement",
+     "d": "Sur Free, Pro et Max, si l'option est activée, les conversations peuvent servir à l'entraînement et sont gardées 5 ans ; sinon 30 jours."
+    },
+    {
+     "t": "Les conseils de la CNIL",
+     "d": "Lire la politique de confidentialité, limiter l'entraînement, ne pas partager d'informations personnelles, supprimer ses anciennes conversations."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Sous quelle forme Claude enregistre-t-il aujourd'hui sa mémoire ?",
+     "c": [
+      "Un enregistrement audio",
+      "Des sujets enregistrés pendant la discussion",
+      "Une copie complète de chaque conversation",
+      "Rien, il n'a pas de mémoire"
+     ],
+     "b": 1,
+     "e": "Claude enregistre la mémoire sous forme de sujets pendant que vous discutez, et non plus en un résumé à la fin."
+    },
+    {
+     "q": "Sur quelles offres la mémoire est-elle activée par défaut ?",
+     "c": [
+      "Aucune",
+      "Free, Pro, Max et Ultra",
+      "Team et Enterprise uniquement",
+      "Seulement sur mobile"
+     ],
+     "b": 1,
+     "e": "Sur Team et Enterprise, ce sont les responsables du compte qui décident si elle est disponible."
+    },
+    {
+     "q": "Dans un projet, Claude utilise-t-il la mémoire de vos autres projets ?",
+     "c": [
+      "Oui, toujours",
+      "Non, jamais",
+      "Seulement si on le lui demande",
+      "Seulement le week-end"
+     ],
+     "b": 1,
+     "e": "Dans un projet, Claude utilise la mémoire de ce projet et votre mémoire générale, mais jamais celle des autres projets."
+    },
+    {
+     "q": "Que peut-on faire avec la mémoire dans les réglages ?",
+     "c": [
+      "Rien, elle est verrouillée",
+      "La voir, la corriger, la mettre en pause ou la réinitialiser",
+      "Seulement l'exporter",
+      "La partager avec d'autres utilisateurs"
+     ],
+     "b": 1,
+     "e": "On peut parcourir les sujets, les modifier ou les supprimer, et utiliser l'option « Generate memory from chats »."
+    },
+    {
+     "q": "Une conversation incognito apparaît-elle dans votre historique ?",
+     "c": [
+      "Oui",
+      "Non",
+      "Seulement pendant 24 heures",
+      "Seulement sur ordinateur"
+     ],
+     "b": 1,
+     "e": "Elle n'apparaît pas dans l'historique et n'est ni utilisée ni ajoutée à la mémoire."
+    },
+    {
+     "q": "Une conversation incognito peut-elle servir à entraîner Claude ?",
+     "c": [
+      "Oui, toujours",
+      "Oui, si l'option d'entraînement est activée",
+      "Non, jamais",
+      "Seulement dans un projet"
+     ],
+     "b": 2,
+     "e": "Selon le centre d'aide de Claude, les conversations incognito ne servent pas à l'entraînement, quels que soient vos réglages."
+    },
+    {
+     "q": "Combien de temps une conversation incognito est-elle conservée par défaut ?",
+     "c": [
+      "Elle est effacée tout de suite",
+      "30 jours",
+      "5 ans",
+      "Pour toujours"
+     ],
+     "b": 1,
+     "e": "Incognito ne veut pas dire invisible : la conservation par défaut est de 30 jours, plus longue si une organisation Enterprise l'a décidé."
+    },
+    {
+     "q": "Peut-on ouvrir une conversation incognito à l'intérieur d'un projet ?",
+     "c": [
+      "Oui",
+      "Non",
+      "Seulement avec une offre payante",
+      "Seulement si le projet est vide"
+     ],
+     "b": 1,
+     "e": "Le mode incognito n'est pas disponible dans les projets, et une conversation incognito ne peut pas être rouverte une fois fermée."
+    },
+    {
+     "q": "Sur Free, Pro ou Max, combien de temps sont conservées les conversations si l'option d'entraînement est activée ?",
+     "c": [
+      "30 jours",
+      "1 an",
+      "5 ans",
+      "10 ans"
+     ],
+     "b": 2,
+     "e": "Annonce d'Anthropic du 28 août 2025 : 5 ans avec l'option activée, 30 jours sinon. Une conversation supprimée n'est pas utilisée pour un entraînement futur."
+    },
+    {
+     "q": "Lequel de ces conseils fait partie de l'affiche de la CNIL sur l'IA générative ?",
+     "c": [
+      "Donner son vrai nom pour de meilleures réponses",
+      "Garder toutes ses conversations pour toujours",
+      "Éviter de partager son adresse, son école ou ses mots de passe",
+      "Toujours créer un compte"
+     ],
+     "b": 2,
+     "e": "La CNIL conseille aussi de limiter l'entraînement, d'utiliser le mode temporaire et de supprimer ses anciennes conversations."
+    }
+   ],
+   "ressources": [
+    {
+     "titre": "Use Claude's chat search and memory to build on previous context",
+     "source": "Centre d'aide Claude",
+     "url": "https://support.claude.com/en/articles/11817273",
+     "type": "Documentation"
+    },
+    {
+     "titre": "Use incognito chats",
+     "source": "Centre d'aide Claude",
+     "url": "https://support.claude.com/en/articles/12260368",
+     "type": "Documentation"
+    },
+    {
+     "titre": "Updates to our Consumer Terms and Privacy Policy",
+     "source": "Anthropic, 28 août 2025",
+     "url": "https://www.anthropic.com/news/updates-to-our-consumer-terms",
+     "type": "Annonce officielle"
+    },
+    {
+     "titre": "IA générative et vie privée : affiche coproduite par la PIPC et la CNIL",
+     "source": "CNIL, 27 mai 2026",
+     "url": "https://www.cnil.fr/fr/ia-generative-et-vie-privee-affiche-coproduite-pipc-cnil",
+     "type": "Guide pratique"
+    }
+   ]
   }
  ]
 }
