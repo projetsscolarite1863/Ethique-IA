@@ -1133,6 +1133,196 @@
      "type": "Guide pratique"
     }
    ]
+  },
+  {
+   "id": "c07",
+   "numero": 7,
+   "titre": "Utiliser l'IA sobrement",
+   "sousTitre": "L'impact énergétique de l'IA, et les gestes simples pour en faire un usage raisonné",
+   "publieLe": "2026-12-28T07:00:00Z",
+   "ppt": "ppt/Cours7-Utiliser-IA-sobrement.pptx",
+   "pptNom": "Cours7-Utiliser-IA-sobrement.pptx (11 diapositives)",
+   "verifie": "Liens vérifiés le 26 décembre 2026.",
+   "resume": [
+    "Ce cours répond à une idée proposée dans la boîte à idées. Selon l'Agence internationale de l'énergie (AIE), les centres de données ont consommé environ 415 térawattheures (TWh) en 2024, soit 1,5 % de l'électricité mondiale, et cette consommation pourrait plus que doubler d'ici 2030, tirée par l'intelligence artificielle (IA). La France a publié en juin 2024 un référentiel pour mesurer et réduire l'impact environnemental de l'IA.",
+    "Côté utilisateur, chaque nouveau message renvoie au modèle toute la conversation : plus le contexte est long, plus il y a de calcul, et la précision peut même baisser. Le cours présente les conseils officiels d'Anthropic (choisir le modèle le plus léger qui suffit, repartir d'une conversation vierge, être précis) et cinq gestes du quotidien."
+   ],
+   "points": [
+    {
+     "t": "Les centres de données",
+     "d": "Environ 415 TWh en 2024 (1,5 % de l'électricité mondiale), environ 945 TWh prévus en 2030 selon l'AIE, un peu plus que la consommation actuelle du Japon."
+    },
+    {
+     "t": "Un impact concentré",
+     "d": "En 2024 : États-Unis 45 %, Chine 25 %, Europe 15 %. L'AIE note aussi que l'IA peut aider à équilibrer les réseaux électriques."
+    },
+    {
+     "t": "L'IA frugale",
+     "d": "Référentiel publié le 28 juin 2024 par le ministère de la Transition écologique avec l'AFNOR : une méthode de mesure et un catalogue de bonnes pratiques, d'application volontaire."
+    },
+    {
+     "t": "Le contexte a un coût",
+     "d": "À chaque message, tout l'historique est relu. Le coût en jetons augmente avec le contexte, et trop de contexte fait baisser la précision (« context rot »)."
+    },
+    {
+     "t": "Le bon modèle",
+     "d": "Anthropic conseille de commencer par le modèle le plus léger, de tester, et de ne monter en gamme que si nécessaire. Régler l'effort aide aussi."
+    },
+    {
+     "t": "Les bons gestes",
+     "d": "Une conversation par sujet, des demandes précises, arrêter tôt une réponse qui dérape, débrancher les connecteurs inutiles, se demander si l'IA est utile."
+    }
+   ],
+   "qcm": [
+    {
+     "q": "Selon l'AIE, quelle part de l'électricité mondiale les centres de données ont-ils consommée en 2024 ?",
+     "c": [
+      "Environ 0,1 %",
+      "Environ 1,5 %",
+      "Environ 15 %",
+      "Environ 50 %"
+     ],
+     "b": 1,
+     "e": "Environ 415 TWh en 2024, soit à peu près 1,5 % de l'électricité mondiale (rapport « Energy and AI », 2025)."
+    },
+    {
+     "q": "Quelle consommation l'AIE prévoit-elle pour les centres de données en 2030 ?",
+     "c": [
+      "Elle va baisser de moitié",
+      "Elle restera stable",
+      "Environ 945 TWh, plus du double de 2024",
+      "Environ 10 fois plus qu'en 2024"
+     ],
+     "b": 2,
+     "e": "Environ 945 TWh, un peu plus que toute la consommation électrique actuelle du Japon."
+    },
+    {
+     "q": "Selon l'AIE, qu'est-ce qui tire principalement cette hausse ?",
+     "c": [
+      "Les jeux vidéo",
+      "L'intelligence artificielle",
+      "Les cryptomonnaies uniquement",
+      "La télévision"
+     ],
+     "b": 1,
+     "e": "Pour l'AIE, l'IA est le principal moteur de la hausse. Un centre de données tourné vers l'IA consomme autant que 100 000 foyers."
+    },
+    {
+     "q": "Quelle région consommait la plus grande part de l'électricité des centres de données en 2024 ?",
+     "c": [
+      "L'Europe",
+      "La Chine",
+      "Les États-Unis",
+      "L'Afrique"
+     ],
+     "b": 2,
+     "e": "États-Unis 45 %, Chine 25 %, Europe 15 %, selon l'AIE."
+    },
+    {
+     "q": "Qu'est-ce que le référentiel général pour l'IA frugale publié en juin 2024 ?",
+     "c": [
+      "Une loi qui interdit l'IA",
+      "Une méthode de mesure et un catalogue de bonnes pratiques, d'application volontaire",
+      "Une taxe sur les centres de données",
+      "Un logiciel d'IA français"
+     ],
+     "b": 1,
+     "e": "Publié le 28 juin 2024, il a réuni environ 150 contributeurs, avec l'AFNOR et le ministère de la Transition écologique."
+    },
+    {
+     "q": "Que se passe-t-il à chaque nouveau message dans une conversation avec une IA ?",
+     "c": [
+      "Seul le dernier message est envoyé",
+      "Toute la conversation précédente est renvoyée au modèle",
+      "La conversation est effacée",
+      "Rien n'est envoyé"
+     ],
+     "b": 1,
+     "e": "L'entrée de chaque requête comprend tout l'historique plus le nouveau message : le contexte ne fait que grossir."
+    },
+    {
+     "q": "Que désigne le « context rot » selon Anthropic ?",
+     "c": [
+      "Un virus informatique",
+      "La baisse de précision quand le contexte devient très long",
+      "La suppression automatique des vieux messages",
+      "Une panne de serveur"
+     ],
+     "b": 1,
+     "e": "Plus de contexte n'est pas automatiquement mieux : la précision et le rappel baissent quand le nombre de jetons augmente."
+    },
+    {
+     "q": "Quelle approche « efficacité d'abord » Anthropic conseille-t-elle pour choisir un modèle ?",
+     "c": [
+      "Toujours prendre le plus gros modèle",
+      "Commencer par le modèle le plus léger et ne monter en gamme que si nécessaire",
+      "Changer de modèle à chaque message",
+      "Choisir au hasard"
+     ],
+     "b": 1,
+     "e": "Anthropic conseille aussi de regarder capacités, vitesse et coût, et note que régler l'effort marche souvent mieux que changer de modèle."
+    },
+    {
+     "q": "Que conseille la documentation de Claude Code quand on change de sujet ?",
+     "c": [
+      "Continuer dans la même conversation",
+      "Repartir d'une conversation vierge (/clear)",
+      "Copier toute la conversation précédente",
+      "Redémarrer l'ordinateur"
+     ],
+     "b": 1,
+     "e": "Un contexte périmé fait gaspiller des jetons à chaque message suivant."
+    },
+    {
+     "q": "Lequel de ces gestes est un conseil officiel de la documentation de Claude Code ?",
+     "c": [
+      "Faire des demandes vagues pour laisser l'IA explorer",
+      "Laisser tous les connecteurs MCP activés",
+      "Arrêter tout de suite une réponse qui part dans la mauvaise direction",
+      "Régénérer la même réponse dix fois"
+     ],
+     "b": 2,
+     "e": "La documentation conseille aussi d'être précis, de désactiver les connecteurs inutilisés et de planifier avant une tâche complexe."
+    }
+   ],
+   "ressources": [
+    {
+     "titre": "Energy and AI : résumé exécutif",
+     "source": "Agence internationale de l'énergie, 2025",
+     "url": "https://www.iea.org/reports/energy-and-ai/executive-summary",
+     "type": "Rapport"
+    },
+    {
+     "titre": "AI is set to drive surging electricity demand from data centres",
+     "source": "Agence internationale de l'énergie, 10 avril 2025",
+     "url": "https://www.iea.org/news/ai-is-set-to-drive-surging-electricity-demand-from-data-centres-while-offering-the-potential-to-transform-how-the-energy-sector-works",
+     "type": "Communiqué"
+    },
+    {
+     "titre": "Publication du référentiel général pour l'IA frugale",
+     "source": "Ministère de la Transition écologique, 28 juin 2024",
+     "url": "https://www.ecologie.gouv.fr/presse/publication-du-referentiel-general-lia-frugale-sattaquer-limpact-environnemental-lia",
+     "type": "Communiqué officiel"
+    },
+    {
+     "titre": "Context windows",
+     "source": "Anthropic, documentation officielle",
+     "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+     "type": "Documentation"
+    },
+    {
+     "titre": "Choosing the right model",
+     "source": "Anthropic, documentation officielle",
+     "url": "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model",
+     "type": "Documentation"
+    },
+    {
+     "titre": "Manage costs effectively",
+     "source": "Claude Code, documentation officielle",
+     "url": "https://code.claude.com/docs/en/costs",
+     "type": "Documentation"
+    }
+   ]
   }
  ]
 }
